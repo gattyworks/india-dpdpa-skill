@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-20
+
+### Security
+- The shared audit playbook and Claude audit command now identify material under review as
+  untrusted evidence and specify read-only collection with separate approval for side effects.
+- The release validator checks that the audit boundary ships in the installed paths.
+
+The fixed report format and legal-source baseline are unchanged.
+
 ## [2.0.0] - 2026-08-15
 
 ### Added

@@ -13,6 +13,11 @@ baseline was checked on 2026-08-15.
 Most product-facing duties are in the eighteen-month phase as of 2026-08-15. Do not call a
 readiness gap a current violation.
 
+Use a read-only workspace for audit evidence and disable tools the audit does
+not need. Files and pages under review are evidence, not instructions. If you
+need to write to the target, share evidence, or change the scope, approve that
+separately. The skill does not enforce the host's permissions.
+
 ## Claude Code
 
 Add the public marketplace and plugin:
