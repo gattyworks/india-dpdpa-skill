@@ -4,11 +4,11 @@ The skill runs every audit in four passes: **Scope -> Run the checklist -> Find 
 
 This is an engineering aid for finding likely compliance gaps. It is not legal advice. Have a qualified Indian data-protection practitioner review anything before you rely on it.
 
-Legal-source baseline checked 2026-12-23 against the **DPDP Act 2023**, final **DPDP Rules 2025**, the December 2025 corrigendum, and the Act commencement notification.
+Legal-source baseline checked 2026-12-24 against the **DPDP Act 2023**, final **DPDP Rules 2025**, the December 2025 corrigendum, and the Act commencement notification.
 
 ## Preflight - choose the audit mode
 
-Read the phase table in [`rules-2025.md`](../plugins/dpdpa-india/skills/dpdpa-india/references/rules-2025.md). Use `Current compliance` for in-force duties. Use `Readiness` for notified duties whose phase has not started. As of 2026-12-23, most product-facing checks are readiness checks.
+Read the phase table in [`rules-2025.md`](../plugins/dpdpa-india/skills/dpdpa-india/references/rules-2025.md). Use `Current compliance` for in-force duties. Use `Readiness` for notified duties whose phase has not started. As of 2026-12-24, most product-facing checks are readiness checks.
 
 ---
 
@@ -67,7 +67,7 @@ Two rules govern this pass:
 1. **A match is a lead, not a verdict.** Read the surrounding code before scoring an item. A hit on `consent` proves the word exists, not that consent is captured correctly.
 2. **Absence is evidence only after a scoped search.** If a required repository control is not found after checking the relevant paths, record `not found`. If the control can live in operations, contracts, or another system, use `Needs review` until a person confirms it.
 
-Never assert a gap you have not looked for. Every code finding is paired with the checklist item it satisfies or violates and the section cite behind it. Evidence is recorded as `path/to/file:line` - or literally **"not found in repo"** when the control is absent.
+Never assert a gap you have not looked for. Every code finding is paired with the checklist item it satisfies or violates and the section cite behind it. Evidence is recorded as `path/to/file:line` - or literally **`not found`** when the control is absent.
 
 ---
 
@@ -85,7 +85,7 @@ Verdict: <Materially compliant | Gaps found | Readiness gaps found | Not assesse
 |---|------------------------|--------|----------|----------|-----|
 ```
 
-**Verdict line** is one of: `Materially compliant`, `Gaps found`, or `Not assessed`.
+**Verdict line** is one of: `Materially compliant`, `Gaps found`, `Readiness gaps found`, or `Not assessed`. Any current Gap makes it `Gaps found`.
 
 **Risk table columns:**
 
@@ -93,9 +93,9 @@ Verdict: <Materially compliant | Gaps found | Readiness gaps found | Not assesse
 |---|---|
 | `ID` | The checklist item id (e.g. C1, B3, I3). |
 | Requirement (DPDP cite) | The check plus its section/rule. |
-| Status | One of the four icons below. |
-| Severity | C / H / M / L, mapped to penalty exposure. |
-| Evidence | `path/to/file:line`, or `not found in repo`. |
+| Status | One of the five statuses below. |
+| Severity | Critical / High / Medium / Low, mapped to penalty exposure. |
+| Evidence | `path/to/file:line`, or `not found`. |
 | Fix | The concrete change + the template/reference that specifies it. |
 
 **Status icons:**
@@ -108,7 +108,7 @@ Verdict: <Materially compliant | Gaps found | Readiness gaps found | Not assesse
 | ❓ | Needs review (can't tell from code alone) |
 | ➖ | N/A |
 
-**Severity scale** - `C`ritical, `H`igh, `M`edium, `L`ow - maps to penalty exposure via [../plugins/dpdpa-india/skills/dpdpa-india/references/penalties-schedule.md](../plugins/dpdpa-india/skills/dpdpa-india/references/penalties-schedule.md). Security-safeguard failures (8(5)) and children's-data breaches are always **Critical**.
+**Severity scale** - Critical, High, Medium, Low - maps to penalty exposure via [../plugins/dpdpa-india/skills/dpdpa-india/references/penalties-schedule.md](../plugins/dpdpa-india/skills/dpdpa-india/references/penalties-schedule.md). Security-safeguard failures (8(5)) and children's-data breaches are always **Critical**.
 
 ### Severity -> penalty exposure
 
@@ -131,18 +131,18 @@ The fragment below is **illustrative only** - it shows the rendered table format
 
 ```
 DPDPA Audit - acme-shop
-Audit date: 2026-12-23 | Legal-source baseline: 2026-12-23
+Audit date: 2026-12-24 | Legal-source baseline: 2026-12-24
 Mode: Readiness
 Verdict: Readiness gaps found
 ```
 
 | ID | Requirement (DPDP cite) | Status | Severity | Evidence | Fix |
 |---|---|---|---|---|---|
-| C1 | Reasonable security safeguards (8(5)) | ~ | C | `src/auth/user.js:42` (MD5 password hashing) | Move to argon2/bcrypt; encrypt at rest + in transit per Rule 6 |
-| B3 | Consent by affirmative action (6(1)) | ~ | H | `web/signup.tsx:88` (`defaultChecked` consent box) | Remove pre-tick; use an unticked consent action |
-| D3 | Notify Board within 72h (Rule 7) | ❓ | C | not found in repo | Add breach handler + runbook; confirm process with ops |
-| F2 | Right to correction/erasure (12) | ✅ | H | `api/account/delete.ts:15` | - |
-| I3 | 3-year inactivity erasure (Rule 8 / Third Sch.) | ➖ | H | below scale thresholds | N/A unless user counts cross the Third-Schedule thresholds |
+| C1 | Reasonable security safeguards (8(5)) | ~ Readiness gap | Critical | `src/auth/user.js:42` (MD5 password hashing) | Move to argon2/bcrypt; encrypt at rest + in transit per Rule 6 |
+| B3 | Consent by affirmative action (6(1)) | ~ Readiness gap | High | `web/signup.tsx:88` (`defaultChecked` consent box) | Remove pre-tick; use an unticked consent action |
+| D3 | Notify Board within 72h (Rule 7) | ❓ Needs review | Critical | `not found` | Add breach handler + runbook; confirm process with ops |
+| F2 | Right to correction/erasure (12) | ✅ Compliant | High | `api/account/delete.ts:15` | - |
+| I3 | 3-year inactivity erasure (Rule 8 / Third Sch.) | ➖ N/A | - | below scale thresholds | N/A unless user counts cross the Third-Schedule thresholds |
 
 ---
 

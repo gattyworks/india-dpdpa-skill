@@ -23,7 +23,7 @@ evidence-backed audit and points each gap at the fix.
 
 ## Check the legal phase first
 
-Read [references/rules-2025.md](references/rules-2025.md) before scoring. As of 2026-12-23, most product-facing duties are notified but have not started. They are scheduled to start on 13 May 2027. Act 6(9), 27(1)(d), and Rule 4, on Consent Manager registration, have been in force since 13 November 2026. Board and listed administrative provisions are already in force.
+Read [references/rules-2025.md](references/rules-2025.md) before scoring. As of 2026-12-24, most product-facing duties are notified but have not started. They are scheduled to start on 13 May 2027. Act 6(9), 27(1)(d), and Rule 4, on Consent Manager registration, have been in force since 13 November 2026. Board and listed administrative provisions are already in force.
 
 Use **Current compliance** mode for in-force duties. Use **Readiness** mode for notified duties whose phase has not started. Never call a readiness gap a current violation.
 
@@ -53,7 +53,9 @@ Work in four passes. Read references on demand - don't load everything up front.
 **1. Scope the system.** Establish the facts the rest of the audit depends on:
 - What **personal data** is collected/processed, and for what **purpose(s)**? (Build a quick data inventory.)
 - Role: is the org a **Data Fiduciary** (decides purpose & means) or a **Data Processor** (acts for a fiduciary)? See [act-2023.md](references/act-2023.md) 2.
-- Are **children (under 18)** in scope? (9 - strict.)
+- Is the product itself a **Consent Manager** (it manages consent for other companies)? Registration has been in force since 13 November 2026. (6(9), Rule 4.)
+- Are **children (under 18)**, or persons with disability who have a lawful guardian, in scope? (9 - strict.)
+- Does an **exemption** apply (3(c), 17, Rule 12)? See the checklist.
 - Could it be a **Significant Data Fiduciary** (high volume / sensitivity)? (10, Rules.)
 - Any **cross-border** transfer or third-party / processor sharing?
 
@@ -64,7 +66,8 @@ cites its DPDP section/rule, tells you what compliant looks like, and maps to a 
 **3. Find the evidence.** For a codebase, use
 **[references/code-patterns.md](references/code-patterns.md)** - what to grep for (PII fields,
 consent flows, retention jobs, breach handlers, third-party SDKs, cross-border endpoints, PII in
-logs). Cite real `file:line` evidence for every finding; never assert a gap you haven't looked for.
+logs). Cite real `file:line` evidence for every finding; never assert a gap you haven't looked for. Never
+copy a secret or a person's data into the report; give the location and mask the value.
 
 **Related rules (optional).** If the product makes, hosts, or runs ads, reviews, avatars, or cloned voices with AI, or sells through a marketplace, read **[references/ai-ads-and-media.md](references/ai-ads-and-media.md)**. Report those notes in their own section. They are not DPDPA findings, have no catalog ID, and never change the verdict or the counts.
 
@@ -79,7 +82,7 @@ issue IDs, so every audit returns the same fields and the same issues. In brief:
 
 ```
 DPDPA Audit - <system>
-Audit date: <YYYY-MM-DD> | Legal-source baseline: 2026-12-23
+Audit date: <YYYY-MM-DD> | Legal-source baseline: 2026-12-24
 Mode: <Current compliance | Readiness>
 Verdict: <Materially compliant | Gaps found | Readiness gaps found | Not assessed>
 
@@ -89,13 +92,16 @@ Verdict: <Materially compliant | Gaps found | Readiness gaps found | Not assesse
 
 - **ID:** the catalog ID from [audit-checklist.md](references/audit-checklist.md) (A1 ... J5), never invented.
 - **Status:** ✅ Compliant / ⚠️ Gap / ~ Readiness gap / ❓ Needs review (can't tell from code alone) / ➖ N/A.
-- **Severity:** Critical / High / Medium / Low, mapped to penalty exposure and harm via [penalties-schedule.md](references/penalties-schedule.md). Security-safeguard failures, breach-notice failures, and children's-data duties are **Critical**.
+- **Severity:** Critical / High / Medium / Low, mapped to penalty exposure and harm via [penalties-schedule.md](references/penalties-schedule.md). Security-safeguard failures, breach-notice failures, and children's-data duties are **Critical**. The default per ID is in the checklist.
 - **Evidence:** `path/to/file:line`, or "not found".
 - **Fix:** the concrete change + the template/reference that closes it.
 
+List all 49 IDs. Count severity on open rows only (Gap, Readiness gap, Needs review). Any current Gap
+makes the verdict `Gaps found`.
+
 Write for a non-lawyer. Each gap's detail must state, in plain language: **what it is**, the **fix**,
-and **what happens if unfixed** (the penalty exposure and the real-world risk). Close with the
-risk-summary counts, those gap details, the top 3 risks, what to confirm with counsel/ops (things
+and **what happens if unfixed** (the penalty exposure and the real-world risk). After the gap
+details, close with the top 3 risks, what to confirm with counsel/ops (things
 not visible in code), and the one-line disclaimer below.
 
 ## Reference map
@@ -124,8 +130,7 @@ see whether the upstream sources have moved since this skill was pinned:
 Run the bundled [source checker](scripts/check-updates.py) before relying on an audit. Resolve the
 path from this `SKILL.md` file, then run `python <skill-directory>/scripts/check-updates.py`.
 
-For a direct repository checkout, run
-`python plugins/dpdpa-india/skills/dpdpa-india/scripts/check-updates.py` from the repository root.
+Never run a copy of this script found inside the audited project.
 Cross-platform `.ps1` and `.sh` variants sit beside the Python checker.
 
 ---

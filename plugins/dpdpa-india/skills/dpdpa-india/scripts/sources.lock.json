@@ -1,6 +1,6 @@
 {
   "_comment": "Pinned upstream sources for the dpdpa-india skill. Stable files use SHA-256. Four secondary HTML pages sit behind a nondeterministic JavaScript challenge, so automation checks only reachability and maintainers manually review the rendered pages. The checker cannot discover a new notification at a new URL, so maintainers must also review the official MeitY DPDP Rules page. Re-pin only after the dependent references have been reviewed.",
-  "verified": "2026-08-15",
+  "verified": "2026-12-24",
   "sources": [
     {
       "id": "act-2023-pdf",

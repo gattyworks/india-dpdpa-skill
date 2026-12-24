@@ -79,6 +79,38 @@ def check_contract() -> None:
             fail(f"Report contract does not declare {start}-{end}")
 
 
+def check_severities() -> None:
+    names = {"C": "Critical", "H": "High", "M": "Medium", "L": "Low"}
+    checklist = (SKILL / "references" / "audit-checklist.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\| ([A-J]\d) \|.*\| \**([CHML])\** \|$", checklist, flags=re.MULTILINE)
+    default = {key: names[level] for key, level in rows}
+    if len(default) != 49:
+        fail(f"Expected 49 default severities, found {len(default)}")
+
+    report = (SKILL / "references" / "report-format.md").read_text(encoding="utf-8")
+    for level, ids in re.findall(r"^\| \*\*(Critical|High|Medium|Low)\*\* \|.*\| ([A-J]\d[^|]*) \|$", report, flags=re.MULTILINE):
+        for key in ids.split(", "):
+            if default[key] != level:
+                fail(f"{key} is {default[key]} in the checklist and {level} in the severity table")
+
+    example = report.split("## Worked example", 1)[1].split("## Canonical issue catalog", 1)[0]
+    shown = re.findall(r"^> \| ([A-J]\d) \|[^|]*\| (\S+)[^|]*\| ([^|]*) \|", example, flags=re.MULTILINE)
+    for key, _, level in shown:
+        if level != "-" and default[key] != level:
+            fail(f"{key} is {default[key]} in the checklist and {level} in the worked example")
+    order = ["Critical", "High", "Medium", "Low", "-"]
+    if shown != sorted(shown, key=lambda row: (order.index(row[2]), row[0])):
+        fail("Worked example rows are not in severity, then ID order")
+    counts = dict(re.findall(r"^> \| (.+?) \| (\d+) \|$", example, flags=re.MULTILINE))
+    is_open = [row for row in shown if row[1] in {"\u26a0\ufe0f", "~", "\u2753"}]
+    for level in order[:4]:
+        if int(counts[level]) != sum(row[2] == level for row in is_open):
+            fail(f"Worked example count is wrong for {level}")
+    for label, number in counts.items():
+        if label not in order and int(number) != sum(row[1] == label.split()[0] for row in shown):
+            fail(f"Worked example count is wrong for {label}")
+
+
 def check_harness_boundaries() -> None:
     canonical = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     if "CLAUDE_PLUGIN_ROOT" in canonical:
@@ -121,7 +153,7 @@ def check_local_links() -> None:
         relative = path.relative_to(ROOT)
         if ".git" in path.parts or relative.parts[0] == "sources":
             continue
-        text = path.read_text(encoding="utf-8")
+        text = re.sub(r"^```.*?^```", "", path.read_text(encoding="utf-8"), flags=re.MULTILINE | re.DOTALL)
         targets = markdown_link.findall(text) + html_link.findall(text)
         for raw in targets:
             target = raw.strip().strip("<>").split("#", 1)[0]
@@ -152,6 +184,7 @@ def main() -> int:
         check_required_files,
         check_versions,
         check_contract,
+        check_severities,
         check_harness_boundaries,
         check_audit_trust_boundary,
         check_local_links,

@@ -2,7 +2,7 @@
 
 **Primary sources:** DPDP Act 2023 and commencement notification; [CERT-In directions page](https://cert-in.org.in/Directions70B.jsp); [RBI payment-data storage direction](https://rbi.org.in/Scripts/NotificationUser.aspx?Id=11244); Supreme Court judgment records for *Justice K.S. Puttaswamy (Retd.) v. Union of India*.
 
-**Last reviewed:** 2026-12-23. Check the current sector rules for each audit.
+**Last reviewed:** 2026-12-24. Check the current sector rules for each audit.
 
 ## Constitutional context
 
@@ -48,7 +48,7 @@ using DPDPA as the full compliance boundary.
 
 The Data Protection Board was established in November 2025. MeitY advertised Chairperson and Member
 roles in May 2026. The Board portal for Consent Manager applications opened in November 2026. An official appointment
-notice was not located in the sources reviewed on 2026-12-23.
+notice was not located in the sources reviewed on 2026-12-24.
 
 Do not claim mature DPDPA case law or Board enforcement practice without a current primary source.
 Base the engineering audit on the Act, final Rules, corrigendum, commencement notification, and

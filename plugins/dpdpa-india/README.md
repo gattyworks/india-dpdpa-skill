@@ -13,15 +13,15 @@ policy-artifact specifications.
 
 ## Use
 
-- `/dpdpa-audit [path]` - run a compliance audit (defaults to the current repo).
-- `/dpdpa-update-check` - check whether the upstream legal sources changed.
+- `/dpdpa-india:dpdpa-audit [path]` - run a compliance audit (defaults to the current repo).
+- `/dpdpa-india:dpdpa-update-check` - check whether the upstream legal sources changed.
 - Or just ask: *"audit this app for DPDP / Indian data-protection compliance."*
 
 ## Layout
 
 ```
 .claude-plugin/plugin.json     # plugin manifest
-commands/                      # /dpdpa-audit, /dpdpa-update-check
+commands/                      # /dpdpa-india:dpdpa-audit, /dpdpa-india:dpdpa-update-check
 skills/dpdpa-india/
   SKILL.md                     # the audit playbook (entry point)
   agents/openai.yaml           # Codex and ChatGPT presentation metadata

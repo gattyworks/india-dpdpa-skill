@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [2.1.0] - unreleased draft
+## [2.1.0] - 2026-12-24
 
 ### Added
 - `references/ai-ads-and-media.md`: optional notes on AI in ads (ASCI), synthetic media (IT Rules), and
@@ -20,11 +20,28 @@ All notable changes to this project are documented here. The format follows
   2026. Most product duties are scheduled to start on 13 May 2027.
 - B7 explains why an ordinary product should not get a current gap from that registration phase.
 - Section 10(2)(c)(ii) now says "data audit", as corrected by S.O. 5458(E).
-- Official sources were rechecked on 2026-12-23.
+- Official sources were rechecked on 2026-12-24.
 
 - New banner, mark, and Saakshi, drawn as a kolam line. The flag bands are gone.
+- One-year retention under Rule 8(3) is now explained in the checklist and templates. It applies to
+  every Data Fiduciary and its processors, so an instant hard delete is not enough.
+- Default severities raised to match the penalty Schedule: D4 is Critical; G2, G3, and I4 are High.
+- E2 covers a person with disability who has a lawful guardian (Rule 11). B7 covers a product that is
+  itself a Consent Manager. D5 and the breach template name the CERT-In six-hour report.
+- The checklist lists the exemptions in Act 3(c), 17, and Rule 12.
+- The report contract defines how to count rows and how to pick the verdict. The worked example follows it.
+- The evidence searches find camelCase and snake_case names, structured logs, dotfiles, and more
+  pre-ticked forms. They hide secret values and always name a path.
+- `/dpdpa-audit` blocks the file-editing tools while it runs.
 
-The 49 checks and their IDs are unchanged.
+### Fixed
+- B1, H1, and I2 had two different severities in the skill.
+- The source checkers report an error page, a cut-short download, or a broken lock file as
+  "unknown" (exit 2), and never pin it.
+- Corrected the public-data and age-check rows in the GDPR comparison, and the 8(9), 8(10), and
+  Rule 14 references in two templates.
+
+The 49 checks keep their IDs.
 
 ## [2.0.1] - 2026-12-20
 

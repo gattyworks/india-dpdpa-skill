@@ -2,7 +2,7 @@
 
 **Primary sources:** [ASCI, Guidelines for Responsible Labelling of Synthetically Generated Content in Advertising](https://www.ascionline.in/wp-content/uploads/2026/09/Guidelines-for-Responsible-Labelling-of-Synthetically-Generated-Content-in-Advertising.pdf) and its [press release](https://www.ascionline.in/wp-content/uploads/2026/09/Press-Release_Guidelines-for-Responsible-Labelling-of-Synthetically-Generated-Content-in-Advertising.pdf); [MeitY FAQ on the IT Rules amendment, G.S.R. 120(E)](https://www.meity.gov.in/static/uploads/2025/10/065b6deb585441b5ccdf8be42502a49c.pdf); [Consumer Protection (E-Commerce) (Amendment) Rules, 2026](https://consumeraffairs.gov.in/public/upload/admin/cmsfiles/whatsnews/E_Commerce_Amendment_Rules_2026_2026-09-11_18-12-39.pdf) and its [PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2308759).
 
-**Last reviewed:** 2026-12-23. Engineering aid, not legal advice.
+**Last reviewed:** 2026-12-24. Engineering aid, not legal advice.
 
 These rules are not part of DPDPA. Use this page only when the product makes, hosts, or runs AI-made ads or media, shows reviews, or sells through a marketplace. Report the notes under "Related rules". Do not give them an ID or a severity, and do not count them in the verdict.
 
@@ -14,7 +14,7 @@ These rules are not part of DPDPA. Use this page only when the product makes, ho
 | IT Rules amendment, G.S.R. 120(E) | Law | 20 February 2026 | Intermediaries, with extra duties for significant social media intermediaries |
 | E-Commerce Amendment Rules, 2026 | Law | 1 January 2027 | E-commerce entities |
 
-Do not merge these. The E-Commerce Amendment Rules have no clause on AI testimonials. The ban on made-up testimonials comes from ASCI.
+Do not merge these. The E-Commerce Amendment Rules have no clause on AI testimonials. The detailed AI wording comes from ASCI. The Government's 2022 guidelines on misleading advertisements separately say an endorsement must reflect the genuine, current opinion and real experience of the person ([PIB summary](https://www.pib.gov.in/PressReleasePage.aspx?PRID=1897389)).
 
 ## ASCI: AI in ads
 

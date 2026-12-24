@@ -1,4 +1,4 @@
-_Primary sources: DPDP Act 2023 and final DPDP Rules 2025 pinned in `scripts/sources.lock.json`. Last reviewed: 2026-12-23._
+_Primary sources: DPDP Act 2023 and final DPDP Rules 2025 pinned in `scripts/sources.lock.json`. Last reviewed: 2026-12-24._
 
 # Data Fiduciary Obligations (8, 9, 10, 16)
 

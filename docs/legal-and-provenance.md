@@ -4,7 +4,7 @@ The skill uses primary government text for legal claims. Secondary material can 
 or compare regimes, but it cannot override the Act, final Rules, corrigendum, or commencement
 notifications.
 
-Last baseline check of the official sources: 2026-12-23. Engineering aid, not legal advice.
+Last baseline check of the official sources: 2026-12-24. Engineering aid, not legal advice.
 
 ## Primary baseline
 

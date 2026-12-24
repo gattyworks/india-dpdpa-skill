@@ -3,7 +3,7 @@
 _Purpose: public-facing disclosure of how personal data is collected, used, shared, retained, and protected. DPDP mapping: S.5 (Notice), S.11-14 (Data Principal rights). Source: https://www.dpdpa.com/templates/websiteprivacypolicytemplate.html. Paraphrased structure. Third-party structure and statutory mapping reviewed 2026-08-15._
 
 **When required**
-Future-phase readiness artifact as of 2026-12-23. A public privacy policy is useful for any Data
+Future-phase readiness artifact as of 2026-12-24. A public privacy policy is useful for any Data
 Fiduciary operating a site or app that collects digital personal data in scope. Once S.5 and Rule 3
 commence, the collection flow must provide the required itemized notice. A generic policy page by
 itself may not satisfy a point-of-collection notice requirement.

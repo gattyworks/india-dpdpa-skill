@@ -1,4 +1,4 @@
-_Primary sources: DPDP Act 2023, DPDP Rules 2025, the December 2025 corrigendum, and the Act commencement notification pinned in [sources.lock.json](../scripts/sources.lock.json). Last reviewed: 2026-12-23. Engineering aid, not legal advice._
+_Primary sources: DPDP Act 2023, DPDP Rules 2025, the December 2025 corrigendum, and the Act commencement notification pinned in [sources.lock.json](../scripts/sources.lock.json). Last reviewed: 2026-12-24. Engineering aid, not legal advice._
 
 # DPDP Audit Checklist - the engine
 
@@ -8,7 +8,17 @@ shorthand below: **C**ritical (up to ₹200 crore or more, or comparable harm), 
 
 ## Effective-date rule
 
-Check [rules-2025.md](rules-2025.md) before scoring. As of 2026-12-23, most checks below are notified readiness requirements scheduled to start on 13 May 2027. Use **Readiness gap** when the requirement is not yet in force on the audit date. Use **Gap** only when an applicable requirement is in force. Consent Manager registration in B7 has been in force since 13 November 2026. That duty falls on the company that registers. For a product that only uses a Consent Manager, 6(7) and 6(8) have not started, so do not score B7 as a current gap for that reason.
+Check [rules-2025.md](rules-2025.md) before scoring. As of 2026-12-24, most checks below are notified readiness requirements scheduled to start on 13 May 2027. Use **Readiness gap** when the requirement is not yet in force on the audit date. Use **Gap** only when an applicable requirement is in force. Consent Manager registration in B7 has been in force since 13 November 2026. That duty falls on the company that registers. For a product that only uses a Consent Manager, 6(7) and 6(8) have not started, so do not score B7 as a current gap for that reason. If the product itself acts as a Consent Manager without Board registration, B7 is a current **Gap**.
+
+A current **Gap** and a **Readiness gap** can sit in one report. Give each row its own status. Any current Gap makes the verdict "Gaps found".
+
+## Exemptions to check first
+
+- **Act 3(c):** personal or domestic use by an individual, and data made public by the Data Principal or under a legal duty, are outside the Act. Other scraped or public-looking data is not.
+- **Act 17:** includes a wide exemption for processing the data of people outside India under a contract with a foreign person (17(1)(d)). Security safeguards under 8(5) still apply.
+- **Rule 12 and the Fourth Schedule:** clinics, schools, creches, and listed purposes can be exempt from E2 and E3, only within the stated conditions.
+
+Record the exemption and its evidence. Use **Needs review** when the facts are not in the code.
 
 ## A. Lawful basis & purpose (4, 7)
 
@@ -29,18 +39,18 @@ Check [rules-2025.md](rules-2025.md) before scoring. As of 2026-12-23, most chec
 | B4 | Consent is limited to specified purpose and necessary data | The request does not make unnecessary data processing a condition of the service (6(1)); each purpose is clear | H |
 | B5 | Withdrawal as easy as giving | A visible, equally simple "withdraw consent" path; consequences stated; processing stops on withdrawal (6(4)-(6)) | H |
 | B6 | Evidence of consent | Records can prove notice version, affirmative action, purpose, data, and withdrawal; the Fiduciary bears the burden of proving notice and consent (6(10)) | H |
-| B7 | Consent Manager integration | If the product uses a Consent Manager, it uses a Board-registered service and supports the required consent flow (2(g), 6(9), Rule 4) | M |
+| B7 | Consent Manager | A product that acts as a Consent Manager is registered with the Board. A product that uses one uses a Board-registered service and supports the required consent flow (2(g), 6(7)-(9), Rule 4) | M |
 | B8 | Pre-Act data | Consent obtained before the Act still requires a fresh notice "as soon as reasonably practicable" (5(2)) | M |
 
 ## C. Data Fiduciary security & duties (8 + Rules 6)
 
 | # | Check | Compliant looks like | Sev |
 |---|-------|----------------------|-----|
-| C1 | **Reasonable security safeguards** | Encryption (at rest + in transit), access control, logging & monitoring, backups, secure config - the Rule-6 measures. Failure here is the **₹250 cr** band (8(5)) | **C** |
+| C1 | **Reasonable security safeguards** | Rule 6 measures: protection such as encryption, masking, or tokens; access control; logs and monitoring; backups; processor contract terms. Good practice covers data in transit and at rest. Failure here is the **₹250 cr** band (8(5)). Until 44(2) starts, section 43A of the IT Act can still apply ([legal-context.md](legal-context.md)) | **C** |
 | C2 | Processor contracts | Every Data Processor is engaged under a **valid contract** (8(2)); DPA in place | H |
 | C3 | Data accuracy & completeness | Mechanisms to keep data accurate/complete/up-to-date, esp. where used for decisions/sharing (8(3)) | M |
-| C4 | Erasure on withdrawal/purpose-end | Data (and processor copies) erased when consent withdrawn or purpose served, unless law requires retention (8(7)) | H |
-| C5 | Published contact | DPO / contact person for answering rights questions is published (8(9)) | M |
+| C4 | Erasure on withdrawal/purpose-end | Data (and processor copies) erased when consent is withdrawn or the purpose is served, unless law requires retention (8(7)). Rule 8(3) requires a one-year hold first, see I4 | H |
+| C5 | Published contact | DPO / contact person for answering rights questions is published, and named in every reply to a rights request (8(9), Rule 9) | M |
 | C6 | Grievance mechanism | Working grievance channel with a response within the prescribed period (8(10), 13) | H |
 | C7 | Accountability | Fiduciary remains responsible even when a processor does the work (8(1)) | M |
 
@@ -48,18 +58,18 @@ Check [rules-2025.md](rules-2025.md) before scoring. As of 2026-12-23, most chec
 
 | # | Check | Compliant looks like | Sev |
 |---|-------|----------------------|-----|
-| D1 | Breach detection | Monitoring/alerting can detect a "personal data breach" as defined in 2(u) | H |
-| D2 | Notify affected Data Principals | **Without delay**, in plain language: nature, likely consequences, mitigation, and safety steps for the principal (Rule 7) | C |
-| D3 | Notify the Data Protection Board | **Initial intimation without delay**, **detailed report within 72 hours** of becoming aware (Rule 7) | C |
-| D4 | No risk threshold | **Every** breach is reportable - there is no "low risk -> no report" exception under DPDP | H |
-| D5 | Breach runbook | Documented response plan exists ([templates/data-breach-response.md](templates/data-breach-response.md)) | M |
+| D1 | Breach detection | Monitoring/alerting can detect a "personal data breach" as defined in 2(u) (8(5), Rule 6(1)(c)) | H |
+| D2 | Notify affected Data Principals | **Without delay**, in plain language: nature, likely consequences, mitigation, safety steps for the principal, and a contact person (8(6), Rule 7(1)) | C |
+| D3 | Notify the Data Protection Board | **Initial intimation without delay**, **detailed report within 72 hours** of becoming aware (8(6), Rule 7(2)) | C |
+| D4 | No risk threshold | **Every** breach is reportable - there is no "low risk -> no report" exception under DPDP (8(6), Rule 7) | C |
+| D5 | Breach runbook | Documented response plan exists ([templates/data-breach-response.md](templates/data-breach-response.md)). It also covers the CERT-In report within six hours, which applies today to covered entities and incidents ([legal-context.md](legal-context.md)) | M |
 
 ## E. Children's data (9)
 
 | # | Check | Compliant looks like | Sev |
 |---|-------|----------------------|-----|
 | E1 | Child-scope control | Where children are plausibly in scope, the system can prevent child-data processing until the Rule 10 consent checks are complete | C |
-| E2 | Verifiable parental consent | Children's data processed only with verifiable consent of parent/guardian (9(1), Rules) | C |
+| E2 | Verifiable consent of a parent or guardian | A child's data is processed only after verifiable consent of a parent (9(1), Rule 10). For a person with disability who has a lawful guardian, the guardian's appointment by a court, designated authority, or local level committee is verified (Rule 11) | C |
 | E3 | No behavioural tracking of children | **No** tracking, behavioural monitoring, or **targeted advertising** directed at children (9(3)) | C |
 | E4 | No detrimental processing | Nothing likely to cause detrimental effect on a child's wellbeing (9(2)) | C |
 
@@ -68,7 +78,7 @@ Check [rules-2025.md](rules-2025.md) before scoring. As of 2026-12-23, most chec
 | # | Check | Compliant looks like | Sev |
 |---|-------|----------------------|-----|
 | F1 | Right to access (11) | User can get a summary of their data, processing activities, and who it was shared with | H |
-| F2 | Right to correction/erasure (12) | User can correct, complete, update, and erase their data; propagates to processors | H |
+| F2 | Right to correction/erasure (12) | User can correct, complete, update, and erase their data; propagates to processors; the one-year hold in I4 is explained | H |
 | F3 | Right to grievance redressal (13) | In-product grievance route; responses within prescribed time | H |
 | F4 | Right to nominate (14) | User can nominate someone to act on death/incapacity | L |
 | F5 | Rights mechanism is published and usable | Website/app publishes the request method and required identifier; verification is proportionate (Rule 14) | M |
@@ -80,8 +90,8 @@ Applies only if notified/designated as an **SDF** (high volume or sensitivity). 
 | # | Check | Compliant looks like | Sev |
 |---|-------|----------------------|-----|
 | G1 | India-based DPO | A **Data Protection Officer based in India**, reporting to the board/governance, is appointed and published (10(2)) | H |
-| G2 | Independent data audit | Periodic **independent data audit** conducted (10(2)(c)) | M |
-| G3 | DPIA | Periodic **Data Protection Impact Assessment** ([templates/dpia.md](templates/dpia.md)) | M |
+| G2 | Independent data audit | Periodic **independent data audit** conducted (10(2)(b)-(c), Rule 13) | H |
+| G3 | DPIA | Periodic **Data Protection Impact Assessment** ([templates/dpia.md](templates/dpia.md)) (10(2)(c), Rule 13) | H |
 | G4 | Rule 13 technical and localisation measures | Annual DPIA/audit reporting, algorithmic-risk checks, and any notified in-India processing category are handled (Rule 13) | H |
 
 ## H. Cross-border transfer (16 + Rules)
@@ -97,9 +107,11 @@ Applies only if notified/designated as an **SDF** (high volume or sensitivity). 
 | # | Check | Compliant looks like | Sev |
 |---|-------|----------------------|-----|
 | I1 | Defined retention periods | Each data category has a documented retention period tied to purpose ([templates/data-retention-policy.md](templates/data-retention-policy.md)) | M |
-| I2 | Automated erasure | A job/process erases data when purpose ends or consent is withdrawn - not "keep forever" | H |
-| I3 | 3-year inactivity erasure (specified classes) | **E-commerce ≥2 cr users, online gaming ≥50 lakh, social media ≥2 cr**: erase if the principal hasn't engaged for **3 years** (purpose deemed served), with **48-hour pre-erasure notice** (Rule 8 / Third Schedule) | H |
-| I4 | Log retention floor | Required logs/data kept for **≥1 year** where the Rules mandate (Rule 8(3)) | L |
+| I2 | Automated erasure | A job/process erases data when purpose ends or consent is withdrawn, after the one-year hold in I4 - not "keep forever" | H |
+| I3 | 3-year inactivity erasure (specified classes) | **E-commerce ≥2 cr users, online gaming ≥50 lakh, social media ≥2 cr**: erase if the principal hasn't engaged for **3 years** (purpose deemed served), with **48-hour pre-erasure notice** (Rule 8 / Third Schedule). Account access and listed virtual-token access are excluded | H |
+| I4 | One-year retention floor | Every Data Fiduciary, and its processors, keep the personal data, traffic data, and processing logs for **at least one year from the processing**, even if the account is deleted, then erase them (Rule 8(3), Seventh Schedule purposes; also Rule 6(1)(e)) | H |
+
+**How C4, F2, I2 and I4 fit together:** on deletion or withdrawal, stop the ordinary use at once and restrict access. Hold only what Rule 8(3) or another law needs. Erase when that period ends. An instant hard delete fails I4. A hidden row with no end date fails C4 and I2.
 
 ## J. Governance & documentation
 

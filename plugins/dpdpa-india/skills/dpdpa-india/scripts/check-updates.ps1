@@ -19,12 +19,26 @@ $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $lockPath = Join-Path $PSScriptRoot "sources.lock.json"
 $ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-$lock = Get-Content -Raw -Encoding UTF8 $lockPath | ConvertFrom-Json
+try {
+  $lock = Get-Content -Raw -Encoding UTF8 $lockPath | ConvertFrom-Json
+  if (-not $lock.sources) { throw "no sources listed" }
+} catch {
+  [Console]::Error.WriteLine("Cannot read sources.lock.json: $($_.Exception.Message). Currentness is unknown.")
+  exit 2
+}
 
-function Get-RemoteSha256([string]$url) {
+function Get-RemoteSha256([string]$url, [string]$type) {
   $tmp = [System.IO.Path]::GetTempFileName()
   try {
-    Invoke-WebRequest -Uri $url -OutFile $tmp -UseBasicParsing -UserAgent $ua -TimeoutSec 45 | Out-Null
+    $response = Invoke-WebRequest -Uri $url -OutFile $tmp -PassThru -UseBasicParsing -UserAgent $ua -TimeoutSec 45
+    $expected = [string]($response.Headers["Content-Length"] | Select-Object -First 1)
+    $encoding = [string]($response.Headers["Content-Encoding"] | Select-Object -First 1)
+    if ($expected -and -not $encoding -and (Get-Item $tmp).Length -ne [long]$expected) { throw "download was cut short" }
+    if ($type -eq "pdf") {
+      $stream = [System.IO.File]::OpenRead($tmp)
+      try { $head = New-Object byte[] 4; [void]$stream.Read($head, 0, 4) } finally { $stream.Dispose() }
+      if ([System.Text.Encoding]::ASCII.GetString($head) -ne "%PDF") { throw "expected a PDF, got something else (an error page?)" }
+    }
     return (Get-FileHash -Path $tmp -Algorithm SHA256).Hash.ToLower()
   } finally { Remove-Item $tmp -ErrorAction SilentlyContinue }
 }
@@ -39,7 +53,7 @@ foreach ($s in $lock.sources) {
       $row.status = "OK"
     } else {
       $row.check = "sha256"
-      $live = Get-RemoteSha256 $s.url
+      $live = Get-RemoteSha256 $s.url $s.type
       $row.new = $live
       if (-not $s.sha256) { $row.status = "BASELINE" }
       elseif ($live -eq $s.sha256.ToLower()) { $row.status = "OK" }

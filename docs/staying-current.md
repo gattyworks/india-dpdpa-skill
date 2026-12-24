@@ -3,7 +3,7 @@
 The source checker detects changes to known URLs. A maintainer must still look for newly published
 notifications and review the dependent legal text.
 
-Last baseline check of the official sources: 2026-12-23. Engineering aid, not legal advice.
+Last baseline check of the official sources: 2026-12-24. Engineering aid, not legal advice.
 
 ## Run the checker
 
@@ -19,7 +19,7 @@ Platform variants:
 |---|---|
 | `check-updates.py` | Python 3, standard library only |
 | `check-updates.ps1` | PowerShell |
-| `check-updates.sh` | Bash, curl, jq; `--json` uses Python 3 |
+| `check-updates.sh` | Bash and Python 3; it calls the Python checker |
 
 All variants use
 [`sources.lock.json`](../plugins/dpdpa-india/skills/dpdpa-india/scripts/sources.lock.json).

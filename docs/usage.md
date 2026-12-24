@@ -1,7 +1,7 @@
 # Usage
 
 `dpdpa-india` is an open-source GattyWorks skill. The legal-source
-baseline was checked on 2026-12-23.
+baseline was checked on 2026-12-24.
 
 ## Before each audit
 
@@ -10,7 +10,7 @@ baseline was checked on 2026-12-23.
 3. Read the phase table in `rules-2025.md`.
 4. Choose `Current compliance` or `Readiness` mode.
 
-Most product-facing duties are in the eighteen-month phase as of 2026-12-23. Do not call a
+Most product-facing duties are in the eighteen-month phase as of 2026-12-24. Do not call a
 readiness gap a current violation.
 
 Use a read-only workspace for audit evidence and disable tools the audit does
@@ -31,15 +31,15 @@ Commands:
 
 | Command | Argument | Default | Result |
 |---|---|---|---|
-| `/dpdpa-audit` | path or scope | current working directory | Runs the fixed audit workflow |
-| `/dpdpa-update-check` | none | - | Checks pinned source hashes and reachability |
+| `/dpdpa-india:dpdpa-audit` | path or scope | current working directory | Runs the fixed audit workflow |
+| `/dpdpa-india:dpdpa-update-check` | none | - | Checks pinned source hashes and reachability |
 
 Examples:
 
 ```bash
-/dpdpa-audit .
-/dpdpa-audit ./api
-/dpdpa-audit "the signup and analytics flow"
+/dpdpa-india:dpdpa-audit .
+/dpdpa-india:dpdpa-audit ./api
+/dpdpa-india:dpdpa-audit "the signup and analytics flow"
 ```
 
 The update command uses `${CLAUDE_PLUGIN_ROOT}` to locate the checker inside the skill bundle.
@@ -105,7 +105,7 @@ Example:
 
 ```text
 DPDPA Audit - signup and analytics flow
-Audit date: 2026-12-23 | Legal-source baseline: 2026-12-23
+Audit date: 2026-12-24 | Legal-source baseline: 2026-12-24
 Mode: Readiness
 Verdict: Readiness gaps found
 

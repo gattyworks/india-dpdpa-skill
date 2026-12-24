@@ -1,4 +1,4 @@
-_Primary source: DPDP Act 2023, MeitY. Last reviewed: 2026-12-23. The penalty provisions, sections 33 and 34, are scheduled to start on 13 May 2027 under G.S.R. 843(E)._
+_Primary source: DPDP Act 2023, MeitY. Last reviewed: 2026-12-24. The penalty provisions, sections 33 and 34, are scheduled to start on 13 May 2027 under G.S.R. 843(E)._
 
 # Penalties & Adjudication (33-34 + The Schedule)
 
