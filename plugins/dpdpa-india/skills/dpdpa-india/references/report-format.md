@@ -19,18 +19,18 @@ is not a lawyer:
 - **How serious it is** - the severity word (Critical / High / Medium / Low).
 - **What is wrong** - one plain sentence, not jargon alone.
 - **How to fix it** - a concrete step.
-- **What happens if it is not fixed** - the real consequence: the penalty exposure, plus the harm
-  to people or the enforcement risk. This line is mandatory for every gap.
+- **What happens if it is not fixed** - the real consequence: the harm to people or the enforcement
+  risk, plus the penalty cap for Critical and SDF rows. This line is mandatory for every gap.
 
 ## Report structure (fixed order)
 
 1. **Header** - system name, audit date, legal-source baseline date, and audit mode (`Current compliance` or `Readiness`).
 2. **Verdict** - one of `Materially compliant` / `Gaps found` / `Readiness gaps found` / `Not assessed`, plus a one-line
-   scope (role: Fiduciary, Processor, or Consent Manager; children in scope?; SDF likely?; cross-border?).
+   scope (role: Fiduciary, Processor, Consent Manager, or none; children in scope?; SDF likely?; cross-border?).
 3. **Fix now** - up to 5 one-line weaknesses that can harm people today, whatever the law's start date, such as
    exposed records, a leaked key, or passwords in logs. Write "None found" if there are none.
 4. **Risk summary** - counts by severity and by status (see Counting and verdict).
-5. **Top risks** - the 3 highest-exposure items in plain language.
+5. **Top risks** - up to 3 highest-exposure items in plain language. Write "None" if no row is open.
 6. **Findings** - the table: all 49 catalog IDs, ordered by severity (Critical first), then by ID.
    N/A rows come last, with `-` for severity and the reason in Evidence.
 7. **Gap details** - for each Gap, Readiness-gap, or Needs-review row, a plain-language block: what it is, the fix, and what happens if it is not fixed.
@@ -58,7 +58,7 @@ is not a lawyer:
 
 - State what the penalty bands mean once, under the severity counts. In a detail block, name a cap only for a Critical or SDF row, with the words "after commencement" while the duty is in the future.
 - A cap is a maximum. Do not say "per breach", "for each", or "you will be fined".
-- When two IDs share a fault, explain it once and write "Same as C4" in the other block.
+- When two IDs share a fault, explain it once. The other block can be one line: "Same as C4."
 - Say only what the evidence shows. Do not guess about vendors, contracts, or intent.
 
 ## Severity levels
@@ -109,7 +109,7 @@ Audit date: <YYYY-MM-DD> | Legal-source baseline: <YYYY-MM-DD>
 Mode: <Current compliance | Readiness> | Phase basis: <in-force / one-year / eighteen-month provisions checked>
 
 **Verdict:** <Materially compliant | Gaps found | Readiness gaps found | Not assessed>
-**Scope:** Role: <Fiduciary|Processor|Consent Manager> | Children in scope: <yes|no|unknown> | SDF likely: <yes|no|unknown> | Cross-border: <yes|no>
+**Scope:** Role: <Fiduciary|Processor|Consent Manager|none> | Children in scope: <yes|no|unknown> | SDF likely: <yes|no|unknown> | Cross-border: <yes|no|unknown>
 
 ### Fix now
 - <weakness that can harm people today> (path:line), or None found

@@ -17,10 +17,10 @@ Only a DPDPA duty in force on the audit date can be a **Gap**. CERT-In, IT Act, 
 ## Choosing a status
 
 - **The product is where the control would live** (privacy page, consent box, complaint screen, vendor list) and it is absent or partial: Readiness gap. A partial data inventory (J3) is also a Readiness gap.
-- **The control can live outside the code** (signed contract, internal policy, staff process) and nothing shows it: Needs review.
-- **A route must be usable.** For C6, F1 to F5, and B5, a person must be able to reach it from the product. A server route with no screen, link, or address is a Readiness gap.
+- **The control can live outside the code** (signed contract, internal policy, staff process) and nothing shows it: Needs review. If the project itself says it is absent, such as a vendor list with "Not started": Readiness gap.
+- **A route must be usable.** For C6, F1 to F5, and B5, a person must be able to reach it from the product. A server route with no screen, link, or address is a Readiness gap. So is a help page that points to a screen that does not exist.
 - **C5:** a published contact is Compliant. If replies do not name it, add a note.
-- **H1:** if the destinations are known and no restriction or order was found, Compliant, with a note to check again. If the destinations are unknown, Needs review.
+- **H1:** if the destinations are known and no restriction or order was found, Compliant, with a note to check again. If any destination is unknown, Needs review.
 - **Two IDs, one fault** (for example C4 and I2, C2 and J4, C6 and F3): score both, explain it once, and write "Same fix as C4" in the other.
 
 ## Exemptions to check first
@@ -51,7 +51,7 @@ Record the exemption and its evidence. Use **Needs review** when the facts are n
 | B5 | Withdrawal as easy as giving | A visible, equally simple "withdraw consent" path; consequences stated; processing stops on withdrawal (6(4)-(6)) | H |
 | B6 | Evidence of consent | Records can prove notice version, affirmative action, purpose, data, and withdrawal; the Fiduciary bears the burden of proving notice and consent (6(10)) | H |
 | B7 | Consent Manager | A product that acts as a Consent Manager is registered with the Board. A product that uses one uses a Board-registered service and supports the required consent flow (2(g), 6(7)-(9), Rule 4) | M |
-| B8 | Pre-Act data | Consent obtained before the Act still requires a fresh notice "as soon as reasonably practicable" (5(2)) | M |
+| B8 | Pre-Act data | Consent obtained before section 5 starts still requires a fresh notice "as soon as reasonably practicable" (5(2)) | M |
 
 ## C. Data Fiduciary security & duties (8 + Rules 6)
 

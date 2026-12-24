@@ -100,7 +100,7 @@ List all 49 IDs. Count severity on open rows only (Gap, Readiness gap, Needs rev
 makes the verdict `Gaps found`.
 
 Write for a non-lawyer. Each gap's detail must state, in plain language: **what it is**, the **fix**,
-and **what happens if unfixed** (the penalty exposure and the real-world risk). Put "Fix now" and the top 3 risks near
+and **what happens if unfixed** (the real-world risk, plus the penalty cap for Critical and SDF rows). Put "Fix now" and the top 3 risks near
 the top, before the table. Close with what to confirm with counsel/ops (things
 not visible in code), and the one-line disclaimer below.
 
