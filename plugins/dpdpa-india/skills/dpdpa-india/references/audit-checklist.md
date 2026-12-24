@@ -1,4 +1,4 @@
-_Primary sources: DPDP Act 2023, DPDP Rules 2025, the December 2025 corrigendum, and the Act commencement notification pinned in [sources.lock.json](../scripts/sources.lock.json). Last reviewed: 2026-08-15. Engineering aid, not legal advice._
+_Primary sources: DPDP Act 2023, DPDP Rules 2025, the December 2025 corrigendum, and the Act commencement notification pinned in [sources.lock.json](../scripts/sources.lock.json). Last reviewed: 2026-12-23. Engineering aid, not legal advice._
 
 # DPDP Audit Checklist - the engine
 
@@ -8,7 +8,7 @@ shorthand below: **C**ritical (up to ₹200 crore or more, or comparable harm), 
 
 ## Effective-date rule
 
-Check [rules-2025.md](rules-2025.md) before scoring. As of 2026-08-15, most checks below are notified readiness requirements in the eighteen-month phase. Use **Readiness gap** when the requirement is not yet in force on the audit date. Use **Gap** only when an applicable requirement is in force. The Consent Manager regime in B7 follows the one-year phase.
+Check [rules-2025.md](rules-2025.md) before scoring. As of 2026-12-23, most checks below are notified readiness requirements scheduled to start on 13 May 2027. Use **Readiness gap** when the requirement is not yet in force on the audit date. Use **Gap** only when an applicable requirement is in force. Consent Manager registration in B7 has been in force since 13 November 2026. That duty falls on the company that registers. For a product that only uses a Consent Manager, 6(7) and 6(8) have not started, so do not score B7 as a current gap for that reason.
 
 ## A. Lawful basis & purpose (4, 7)
 

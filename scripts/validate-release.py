@@ -12,7 +12,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "plugins" / "dpdpa-india" / "skills" / "dpdpa-india"
-EXPECTED_VERSION = "2.0.1"
+EXPECTED_VERSION = "2.1.0"
 TEXT_SUFFIXES = {".md", ".json", ".py", ".ps1", ".sh", ".yaml", ".yml"}
 
 
@@ -31,6 +31,7 @@ def check_required_files() -> None:
         SKILL / "scripts" / "sources.lock.json",
         SKILL / "references" / "audit-checklist.md",
         SKILL / "references" / "report-format.md",
+        SKILL / "references" / "ai-ads-and-media.md",
     ]
     missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]
     if missing:

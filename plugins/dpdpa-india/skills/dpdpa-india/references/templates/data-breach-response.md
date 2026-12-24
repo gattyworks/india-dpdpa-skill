@@ -3,7 +3,7 @@
 _Purpose: standardized process and notice for intimating a personal data breach to the Data Protection Board of India and to affected Data Principals. DPDP mapping: S.8(6) (duty to give intimation of breach); Rule 7 (intimation of personal data breach, content and timelines). Source: https://www.dpdpa.com/templates/noticeofdatabreachtemplate.html. Paraphrased structure. Third-party structure and statutory mapping reviewed 2026-08-15._
 
 **When required**
-Future-phase readiness artifact as of 2026-08-15. Once S.8(6) and Rule 7 commence, a Data
+Future-phase readiness artifact as of 2026-12-23. Once S.8(6) and Rule 7 commence, a Data
 Fiduciary must intimate each affected Data Principal and the Board without delay. The detailed
 Board submission is due within 72 hours of becoming aware of the breach, unless the Board allows
 a longer period on a written request.

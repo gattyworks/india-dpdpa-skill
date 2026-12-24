@@ -1,4 +1,4 @@
-_Source: DPDPA Audit output contract for the dpdpa-india skill. Legal-source baseline checked 2026-08-15. Engineering aid, not legal advice._
+_Source: DPDPA Audit output contract for the dpdpa-india skill. Legal-source baseline checked 2026-12-23. Engineering aid, not legal advice._
 
 # Audit report format (the output contract)
 
@@ -33,7 +33,9 @@ is not a lawyer:
 5. **Gap details** - for each Gap, Readiness-gap, or Needs-review row, a plain-language block: what it is, the fix, and what happens if it is not fixed.
 6. **Top risks** - the 3 highest-exposure items in plain language.
 7. **Confirm with counsel / ops** - items not decidable from code (designations, contracts, process).
-8. **Disclaimer** - the one-line "engineering aid, not legal advice" note.
+8. **Related rules (optional)** - short notes from [ai-ads-and-media.md](ai-ads-and-media.md), only when the
+   product makes or runs AI-made ads or media, or sells through a marketplace. No IDs, no severity, no effect on the verdict or the counts.
+9. **Disclaimer** - the one-line "engineering aid, not legal advice" note.
 
 ## Severity levels
 
@@ -118,6 +120,9 @@ Mode: <Current compliance | Readiness> | Phase basis: <in-force / one-year / eig
 ### Confirm with counsel / ops
 - ...
 
+### Related rules (not scored, optional)
+- <rule and source>: <what the code shows, path:line or not found> - <what to do>
+
 > Engineering aid, not legal advice. Run your own audit; have a qualified Indian data-protection practitioner review.
 ```
 
@@ -126,8 +131,8 @@ Mode: <Current compliance | Readiness> | Phase basis: <in-force / one-year / eig
 A fictional app, to show the shape. The system and findings are invented.
 
 > ## DPDPA Audit - Acme Shop (Next.js storefront + Node API + Postgres)
-> Audit date: 2026-08-15 | Legal-source baseline: 2026-08-15
-> Mode: Readiness | Phase basis: eighteen-month duties are not yet in force
+> Audit date: 2026-12-23 | Legal-source baseline: 2026-12-23
+> Mode: Readiness | Phase basis: eighteen-month duties are scheduled for 13 May 2027
 >
 > **Verdict:** Readiness gaps found
 > **Scope:** Role: Data Fiduciary | Children in scope: unknown | SDF likely: no (revisit at scale) | Cross-border: yes (us-east-1)

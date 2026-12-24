@@ -3,7 +3,7 @@
 _Purpose: capture free, informed, specific, unambiguous, affirmative consent and deliver the itemized notice that must accompany it. DPDP mapping: S.5 (Notice), S.6 (Consent); Rule 3 (notice content). Source: https://www.dpdpa.com/templates/consentformfordataprocessingtemplate.html. Paraphrased structure. Third-party structure and statutory mapping reviewed 2026-08-15._
 
 **When required**
-Future-phase readiness artifact as of 2026-08-15. Use it whenever consent is the applicable basis
+Future-phase readiness artifact as of 2026-12-23. Use it whenever consent is the applicable basis
 for processing rather than a legitimate use under S.7. Under S.6, consent must be free, specific,
 informed, unconditional, unambiguous, given through a clear affirmative action, and limited to the
 data necessary for the stated purpose. The notice must be itemized. The Data Principal must be

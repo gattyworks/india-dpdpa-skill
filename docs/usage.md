@@ -1,7 +1,7 @@
 # Usage
 
 `dpdpa-india` is an open-source GattyWorks skill. The legal-source
-baseline was checked on 2026-08-15.
+baseline was checked on 2026-12-23.
 
 ## Before each audit
 
@@ -10,7 +10,7 @@ baseline was checked on 2026-08-15.
 3. Read the phase table in `rules-2025.md`.
 4. Choose `Current compliance` or `Readiness` mode.
 
-Most product-facing duties are in the eighteen-month phase as of 2026-08-15. Do not call a
+Most product-facing duties are in the eighteen-month phase as of 2026-12-23. Do not call a
 readiness gap a current violation.
 
 Use a read-only workspace for audit evidence and disable tools the audit does
@@ -105,7 +105,7 @@ Example:
 
 ```text
 DPDPA Audit - signup and analytics flow
-Audit date: 2026-08-15 | Legal-source baseline: 2026-08-15
+Audit date: 2026-12-23 | Legal-source baseline: 2026-12-23
 Mode: Readiness
 Verdict: Readiness gaps found
 

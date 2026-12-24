@@ -3,7 +3,7 @@
 The source checker detects changes to known URLs. A maintainer must still look for newly published
 notifications and review the dependent legal text.
 
-Last baseline check: 2026-08-15. Engineering aid, not legal advice.
+Last baseline check of the official sources: 2026-12-23. Engineering aid, not legal advice.
 
 ## Run the checker
 
@@ -51,6 +51,8 @@ The lock file includes:
 - the Act commencement notification;
 - Board establishment and member-count notices;
 - the May 2026 Board recruitment notice;
+- the October 2026 Removal of Difficulties Order;
+- the ASCI, IT Rules, and e-commerce sources behind the AI ads page;
 - the GDPR comparison; and
 - secondary template and cross-check pages.
 

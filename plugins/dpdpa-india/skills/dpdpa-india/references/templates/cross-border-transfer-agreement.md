@@ -3,7 +3,7 @@
 _Purpose: document controls for transferring personal data from India to a foreign recipient. DPDP mapping: S.16 (government restrictions on transfer outside India); Rule 15 (requirements that the Central Government may specify). Source: https://www.dpdpa.com/templates/crossborderdatatransferagreementtemplate.html. Paraphrased structure. Third-party structure and statutory mapping reviewed 2026-08-15._
 
 **When required**
-Future-phase readiness artifact as of 2026-08-15. Use it when personal data of Indian principals
+Future-phase readiness artifact as of 2026-12-23. Use it when personal data of Indian principals
 is transferred outside India, including offshore hosting, overseas affiliates, and foreign
 sub-processors. Section 16 allows the Central Government to restrict transfers by notification.
 Rule 15 allows it to specify requirements for making data available to a foreign state or an

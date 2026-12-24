@@ -1,4 +1,4 @@
-_Primary sources: DPDP Act 2023 and final DPDP Rules 2025 pinned in `scripts/sources.lock.json`. Last reviewed: 2026-08-15._
+_Primary sources: DPDP Act 2023 and final DPDP Rules 2025 pinned in `scripts/sources.lock.json`. Last reviewed: 2026-12-23._
 
 # Data Fiduciary Obligations (8, 9, 10, 16)
 
@@ -27,7 +27,7 @@ _Primary sources: DPDP Act 2023 and final DPDP Rules 2025 pinned in `scripts/sou
 - **10(2) - SDF must:**
   - **(a) appoint a Data Protection Officer (DPO)** who: represents the SDF under the Act; **is based in India**; is responsible to the Board of Directors / governing body; and is the **point of contact for grievance redressal**.
   - **(b) appoint an independent data auditor** to carry out a **data audit** evaluating Act compliance.
-  - **(c) undertake:** **(i) periodic Data Protection Impact Assessment (DPIA)** - describing Principals' rights, the purpose, and risk assessment/management; **(ii) periodic audit;** and **(iii)** other prescribed measures.
+  - **(c) undertake:** **(i) periodic Data Protection Impact Assessment (DPIA)** - describing Principals' rights, the purpose, and risk assessment/management; **(ii) periodic data audit** (corrected from "audit" by S.O. 5458(E), October 2026); and **(iii)** other prescribed measures.
 
 Rule 13 requires a DPIA and audit once in each twelve-month period after designation, reporting of significant observations to the Board, checks on technical measures including algorithmic software, and in-India processing for any category later specified under Rule 13(4).
 

@@ -6,6 +6,24 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [2.1.0] - unreleased draft
+
+### Added
+- `references/ai-ads-and-media.md`: optional notes on AI in ads (ASCI), synthetic media (IT Rules), and
+  the e-commerce rules that start on 1 January 2027. They have no catalog ID and never change the
+  DPDPA verdict or counts.
+- Pinned the Removal of Difficulties Order, the ASCI guidelines, the MeitY FAQ on synthetic media, and
+  the E-Commerce Amendment Rules.
+
+### Changed
+- The phase table now has dates. Consent Manager registration has been in force since 13 November
+  2026. Most product duties are scheduled to start on 13 May 2027.
+- B7 explains why an ordinary product should not get a current gap from that registration phase.
+- Section 10(2)(c)(ii) now says "data audit", as corrected by S.O. 5458(E).
+- Official sources were rechecked on 2026-12-23.
+
+The 49 checks and their IDs are unchanged.
+
 ## [2.0.1] - 2026-12-20
 
 ### Security

@@ -23,7 +23,7 @@ evidence-backed audit and points each gap at the fix.
 
 ## Check the legal phase first
 
-Read [references/rules-2025.md](references/rules-2025.md) before scoring. As of 2026-08-15, most product-facing duties are notified but remain in the eighteen-month phase. Act 6(9), 27(1)(d), and Rule 4 enter the one-year phase. Board and listed administrative provisions are already in force.
+Read [references/rules-2025.md](references/rules-2025.md) before scoring. As of 2026-12-23, most product-facing duties are notified but have not started. They are scheduled to start on 13 May 2027. Act 6(9), 27(1)(d), and Rule 4, on Consent Manager registration, have been in force since 13 November 2026. Board and listed administrative provisions are already in force.
 
 Use **Current compliance** mode for in-force duties. Use **Readiness** mode for notified duties whose phase has not started. Never call a readiness gap a current violation.
 
@@ -66,6 +66,8 @@ cites its DPDP section/rule, tells you what compliant looks like, and maps to a 
 consent flows, retention jobs, breach handlers, third-party SDKs, cross-border endpoints, PII in
 logs). Cite real `file:line` evidence for every finding; never assert a gap you haven't looked for.
 
+**Related rules (optional).** If the product makes, hosts, or runs ads, reviews, avatars, or cloned voices with AI, or sells through a marketplace, read **[references/ai-ads-and-media.md](references/ai-ads-and-media.md)**. Report those notes in their own section. They are not DPDPA findings, have no catalog ID, and never change the verdict or the counts.
+
 **4. Report.** Use the output format below. For each gap, name the **template** that closes it
 (e.g. a missing privacy notice -> [templates/privacy-policy.md](references/templates/privacy-policy.md)).
 
@@ -77,7 +79,7 @@ issue IDs, so every audit returns the same fields and the same issues. In brief:
 
 ```
 DPDPA Audit - <system>
-Audit date: <YYYY-MM-DD> | Legal-source baseline: 2026-08-15
+Audit date: <YYYY-MM-DD> | Legal-source baseline: 2026-12-23
 Mode: <Current compliance | Readiness>
 Verdict: <Materially compliant | Gaps found | Readiness gaps found | Not assessed>
 
@@ -110,6 +112,7 @@ not visible in code), and the one-line disclaimer below.
 | Penalties (the Schedule) | [references/penalties-schedule.md](references/penalties-schedule.md) |
 | DPDP Rules 2025 (operational detail) | [references/rules-2025.md](references/rules-2025.md) |
 | GDPR vs DPDP gap mapping | [references/gdpr-comparison.md](references/gdpr-comparison.md) |
+| AI in ads, synthetic media, new e-commerce rules (not scored) | [references/ai-ads-and-media.md](references/ai-ads-and-media.md) |
 | Puttaswamy / IT Act / CERT-In context | [references/legal-context.md](references/legal-context.md) |
 | Policy/template artifacts a build needs | [references/templates/README.md](references/templates/README.md) |
 

@@ -3,7 +3,7 @@
 _Purpose: define how long each category of personal data is kept and ensure erasure once the purpose is served or consent is withdrawn. DPDP mapping: S.8(7)-(8) (erasure on purpose completion / withdrawal); Rule 8 (when purpose is "no longer served"). Source: https://www.dpdpa.com/templates/dataretentionpolicytemplate.html. Paraphrased structure. Third-party structure and statutory mapping reviewed 2026-08-15._
 
 **When required**
-Future-phase readiness artifact as of 2026-08-15. Once the relevant provisions commence, S.8(7)
+Future-phase readiness artifact as of 2026-12-23. Once the relevant provisions commence, S.8(7)
 requires erasing personal data when consent is withdrawn or the purpose is no longer served,
 unless retention is required by law. Rule 8 sets an inactivity trigger only for the classes and
 purposes listed in the Third Schedule. It is not a general three-year retention cap.

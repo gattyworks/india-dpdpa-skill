@@ -4,7 +4,7 @@ The skill uses primary government text for legal claims. Secondary material can 
 or compare regimes, but it cannot override the Act, final Rules, corrigendum, or commencement
 notifications.
 
-Last legal-source baseline check: 2026-08-15. Engineering aid, not legal advice.
+Last baseline check of the official sources: 2026-12-23. Engineering aid, not legal advice.
 
 ## Primary baseline
 
@@ -16,6 +16,9 @@ Last legal-source baseline check: 2026-08-15. Engineering aid, not legal advice.
 | [Act commencement notification](https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf) | Provision-by-provision phases |
 | [Board establishment](https://www.meity.gov.in/static/uploads/2025/11/cc217843dc3bcb37b2b05bcc3b4e031f.pdf) | Board establishment and location |
 | [Board member-count notice](https://www.meity.gov.in/static/uploads/2025/11/f6c0837972422cf79d890bfe84cc04d6.pdf) | Notified member count |
+| [Removal of Difficulties Order 2026](https://www.meity.gov.in/static/uploads/2026/10/daf495a7b5798a3dfa72a944b51fc176.pdf) | Corrected wording of 9(1) and 10(2)(c)(ii) |
+| [PIB release, 14 November 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151) | Phase dates and Consent Manager portal |
+| [ASCI guidelines 2026](https://www.ascionline.in/wp-content/uploads/2026/09/Guidelines-for-Responsible-Labelling-of-Synthetically-Generated-Content-in-Advertising.pdf) | AI in ads, self-regulatory and not scored |
 | [May 2026 recruitment notice](https://www.meity.gov.in/static/uploads/2026/05/53b1bcf01cab9a0adde463e73fbc3417.pdf) | Current Board staffing evidence |
 
 The exact URLs, hashes, and secondary-page reachability checks are in

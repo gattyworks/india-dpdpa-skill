@@ -1,4 +1,4 @@
-_Engineering aid for evidence-gathering during a DPDPA audit. Last reviewed: 2026-08-15._
+_Engineering aid for evidence-gathering during a DPDPA audit. Last reviewed: 2026-12-23._
 
 # Codebase detection patterns
 

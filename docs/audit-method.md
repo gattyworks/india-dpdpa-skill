@@ -4,11 +4,11 @@ The skill runs every audit in four passes: **Scope -> Run the checklist -> Find 
 
 This is an engineering aid for finding likely compliance gaps. It is not legal advice. Have a qualified Indian data-protection practitioner review anything before you rely on it.
 
-Legal-source baseline checked 2026-08-15 against the **DPDP Act 2023**, final **DPDP Rules 2025**, the December 2025 corrigendum, and the Act commencement notification.
+Legal-source baseline checked 2026-12-23 against the **DPDP Act 2023**, final **DPDP Rules 2025**, the December 2025 corrigendum, and the Act commencement notification.
 
 ## Preflight - choose the audit mode
 
-Read the phase table in [`rules-2025.md`](../plugins/dpdpa-india/skills/dpdpa-india/references/rules-2025.md). Use `Current compliance` for in-force duties. Use `Readiness` for notified duties whose phase has not started. As of 2026-08-15, most product-facing checks are readiness checks.
+Read the phase table in [`rules-2025.md`](../plugins/dpdpa-india/skills/dpdpa-india/references/rules-2025.md). Use `Current compliance` for in-force duties. Use `Readiness` for notified duties whose phase has not started. As of 2026-12-23, most product-facing checks are readiness checks.
 
 ---
 
@@ -131,7 +131,7 @@ The fragment below is **illustrative only** - it shows the rendered table format
 
 ```
 DPDPA Audit - acme-shop
-Audit date: 2026-08-15 | Legal-source baseline: 2026-08-15
+Audit date: 2026-12-23 | Legal-source baseline: 2026-12-23
 Mode: Readiness
 Verdict: Readiness gaps found
 ```

@@ -4,7 +4,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-00ADB5?style=for-the-badge" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/India-DPDP_Act_2023_%2B_Rules_2025-FF9933?style=for-the-badge" alt="India DPDP">
   <img src="https://img.shields.io/badge/Source-Open-138808?style=for-the-badge" alt="Open-source repository">
-  <img src="https://img.shields.io/badge/Source_baseline-2026--08--15-0A0A0A?style=for-the-badge" alt="Source baseline checked 2026-08-15">
+  <img src="https://img.shields.io/badge/Source_baseline-2026--12--23-0A0A0A?style=for-the-badge" alt="Source baseline checked 2026-12-23">
 </p>
 
 <p align="center"><i>A <a href="https://github.com/gattyworks">GattyWorks</a> project.</i></p>
@@ -20,8 +20,8 @@ patterns, a fixed report contract, a GDPR comparison, and 13 policy-artifact spe
 This project uses DPDPA; the legal references use the official short forms "DPDP Act" and "DPDP Rules".
 Primary source: [DPDP Act 2023, MeitY gazette](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf).
 
-> **Current phase:** Most product-facing duties are notified but are not yet in force as of
-> 2026-08-15. The audit now separates current gaps from readiness gaps. See
+> **Current phase:** Most product-facing duties are notified and are scheduled to start on
+> 13 May 2027. Consent Manager registration has been open since 13 November 2026. Checked on 2026-12-23. The audit separates current gaps from readiness gaps. See
 > [`rules-2025.md`](plugins/dpdpa-india/skills/dpdpa-india/references/rules-2025.md).
 
 ## What it checks
@@ -68,7 +68,7 @@ A trimmed sample:
 
 ```
 DPDPA Audit - Acme Shop (Next.js + Postgres)     Verdict: Readiness gaps found
-Audit date: 2026-08-15 | Mode: Readiness
+Audit date: 2026-12-23 | Mode: Readiness
 Scope: Fiduciary | Children: unknown | SDF: no | Cross-border: yes
 
 | ID | Requirement (cite)                  | Status       | Severity | Evidence          | Fix |

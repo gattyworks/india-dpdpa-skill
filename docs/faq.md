@@ -27,11 +27,12 @@ task scope before an audit.
 
 | Item | Status |
 |---|---|
-| Known source hashes checked | 2026-08-15 |
+| Official source hashes checked | 2026-12-23 |
 | Final Rules | G.S.R. 846(E), 13 November 2025 |
 | Corrigendum | G.S.R. 892(E), December 2025 |
 | Board establishment | G.S.R. 844(E), November 2025 |
-| Most product-facing duties | Eighteen-month phase; not yet in force on 2026-08-15 |
+| Most product-facing duties | Scheduled to start on 13 May 2027 |
+| Consent Manager registration | In force since 13 November 2026 |
 
 The checker detects changes to known URLs. It cannot discover a new notification at a new URL.
 Review the official MeitY DPDP Rules page each month and before a release.
@@ -48,7 +49,7 @@ The Central Government designates an SDF or class under 10(1). A company does no
 The audit can show that a product has characteristics relevant to designation, but it cannot make
 the designation.
 
-No SDF designation was located in the official sources reviewed on 2026-08-15. Check current
+No SDF designation was located in the official sources reviewed on 2026-12-23. Check current
 notifications before relying on that statement.
 
 ## Does DPDPA include data portability?
@@ -72,6 +73,12 @@ If Python is unavailable:
 ```powershell
 powershell -ExecutionPolicy Bypass -File plugins/dpdpa-india/skills/dpdpa-india/scripts/check-updates.ps1
 ```
+
+## Does the skill cover AI ads?
+
+Yes, as optional notes that do not change the DPDPA score. See
+[AI in ads and synthetic media](../plugins/dpdpa-india/skills/dpdpa-india/references/ai-ads-and-media.md).
+The ban on made-up testimonials comes from ASCI, an industry self-regulator. It is not a DPDPA duty.
 
 ## Are penalty values predictions?
 

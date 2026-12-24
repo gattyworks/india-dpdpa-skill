@@ -3,7 +3,7 @@
 _Purpose: disclose cookies and similar trackers used on a site/app, their purposes, and how users can control or withdraw consent. DPDP mapping: S.5 (Notice), S.6 (Consent), where trackers process personal data. Source: https://www.dpdpa.com/templates/cookiepolicytemplate.html. Paraphrased structure. Third-party structure and statutory mapping reviewed 2026-08-15._
 
 **When required**
-Future-phase readiness artifact as of 2026-08-15. The DPDP Act does not contain a standalone
+Future-phase readiness artifact as of 2026-12-23. The DPDP Act does not contain a standalone
 cookie rule. Where a tracker processes personal data and no S.7 legitimate use applies, the S.5
 notice and S.6 consent requirements are relevant. Other Indian or foreign rules may impose
 additional requirements depending on the service and audience.
