@@ -22,6 +22,8 @@ All notable changes to this project are documented here. The format follows
 - Section 10(2)(c)(ii) now says "data audit", as corrected by S.O. 5458(E).
 - Official sources were rechecked on 2026-12-23.
 
+- New banner, mark, and Saakshi, drawn as a kolam line. The flag bands are gone.
+
 The 49 checks and their IDs are unchanged.
 
 ## [2.0.1] - 2026-12-20

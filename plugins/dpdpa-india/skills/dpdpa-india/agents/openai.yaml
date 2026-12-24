@@ -3,5 +3,5 @@ interface:
   short_description: "Audit builds for India DPDP readiness"
   icon_small: "./assets/saakshi.svg"
   icon_large: "./assets/saakshi.svg"
-  brand_color: "#FF9933"
+  brand_color: "#9E2B1C"
   default_prompt: "Use $dpdpa-india to audit this repository in readiness mode."

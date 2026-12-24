@@ -1,37 +1,39 @@
 # Design
 
-## Mascot and banner
+The look matches https://dpdpa.gattyworks.com, whose live guide is at /design.
 
-This repo's mascot is Saakshi ("witness" in Hindi/Sanskrit): a folded evidence
-sheet with navy line-number ticks, a friendly pixel face, and real saffron,
-white, and green bands. The sheet represents the audit's core promise: every
-finding points back to evidence in the build.
+## Banner and mark
 
-Saakshi does not reproduce the Ashoka Chakra, the national emblem, a seal, or
-a certification mark. Those symbols carry legal and civic meaning that this
-engineering aid should not borrow. Saakshi is one of the GattyWorks pixel
-mascots, drawn from what this repository actually does.
+In South India, people draw a kolam at the front door: a grid of dots with a line
+that loops around them. The skill has 49 checks, and seven rows of seven dots make
+49. `design/banner.svg` shows that kolam with one unbroken line. `design/mark.svg`
+is the smallest version: four dots, one line. Do not turn the mark, break its line,
+or show it under 20 pixels.
 
-Palette: navy `#1B3A6B` (face and shading), saffron `#FF9933`, flag green
-`#138808`, white `#FFFFFF`.
+## Mascot
 
-Files: `design/banner.svg` is the README banner. It is project-themed:
-the ink background, teal accent, and tricolor rule bar plus the facts on it
-come from this repo itself, not from a shared org template, and the mascot
-is one element of it, not the whole banner. `design/banner.html` is a local
-reference page showing the banner plus the theme tokens it was built from.
-Referenced from README.md by a plain relative img src so
-GitHub rewrites the asset path for the current branch. The old mascot-only
-`.github/banner-*.svg` files are removed.
+Saakshi ("witness" in Hindi and Sanskrit) is a folded evidence sheet. The eyes are
+lowered curves and the mouth is small. Never give Saakshi round eyes or a wide smile.
+The sheet stands for the promise of the audit: a finding shows its evidence, or says
+"not found".
 
-The standalone mascot sprites live alongside it: `design/mascot.svg`
-(static) and `design/mascot-animated.svg` (blinking eyes, CSS inside the
-SVG, honors prefers-reduced-motion). `design/README.md` showcases all of
-these assets.
+Saakshi and the banner do not use the flag, the Ashoka Chakra, the national emblem,
+a seal, or a certification mark. This engineering aid is not an official project.
 
-## Historical banner
+## Colors
 
-This repo previously stored a separate banner and social assets under
-`assets/`, plus mascot-only banner variants under `.github/`. Those files
-are no longer present. The maintained design source is `design/banner.svg`;
-see `CHANGELOG.md` for the history.
+Red oxide `#9E2B1C`, turmeric `#FFC531`, ink `#2B0F14`, white `#FFFFFF`.
+
+## Files
+
+- `design/banner.svg`: README banner. All letters are outlines, so it needs no font.
+- `design/mark.svg`: the mark.
+- `design/mascot.svg` and `design/mascot-animated.svg`: Saakshi, still and blinking.
+  The blink stops with prefers-reduced-motion.
+- `design/banner.html`: a local page that shows the banner and its colors.
+
+The letters are drawn from Anek Latin by Ek Type, SIL Open Font License 1.1.
+
+## History
+
+Versions before 2.1.0 used a pixel Saakshi with saffron, white, and green bands.

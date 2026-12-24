@@ -1,9 +1,9 @@
-<img alt="India DPDPA Skill banner" src="design/banner.svg" width="100%">
+<img alt="DPDPA Skill: check your code against India's privacy law" src="design/banner.svg" width="100%">
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-00ADB5?style=for-the-badge" alt="MIT License"></a>
-  <img src="https://img.shields.io/badge/India-DPDP_Act_2023_%2B_Rules_2025-FF9933?style=for-the-badge" alt="India DPDP">
-  <img src="https://img.shields.io/badge/Source-Open-138808?style=for-the-badge" alt="Open-source repository">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-9E2B1C?style=for-the-badge" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/India-DPDP_Act_2023_%2B_Rules_2025-FFC531?style=for-the-badge" alt="India DPDP">
+  <img src="https://img.shields.io/badge/Source-Open-2B0F14?style=for-the-badge" alt="Open-source repository">
   <img src="https://img.shields.io/badge/Source_baseline-2026--12--23-0A0A0A?style=for-the-badge" alt="Source baseline checked 2026-12-23">
 </p>
 

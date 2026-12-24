@@ -4,13 +4,12 @@ House rules for working in this repository. These override default behavior.
 
 ## Mascot and banner
 
-This repo has a pixel mascot banner at the top of README.md (mascot: Saakshi,
-a tricolor evidence sheet), shown as a single static
-design/banner.svg: project-themed, with the mascot as one element; a
-design/banner.html reference page sits next to it (see DESIGN.md). Do not
-regenerate or redesign it without checking there first. Saakshi represents
-the audit's evidence contract and deliberately avoids protected national
-symbols, seals, and certification cues.
+The banner at the top of README.md is design/banner.svg: a red oxide floor with a
+kolam, one unbroken line around 49 dots, one dot for each check. The mark is the
+smallest version, four dots and one line (design/mark.svg). The mascot is Saakshi,
+"witness", a folded sheet with calm, lowered eyes. See DESIGN.md. Do not redesign
+these without checking there first. They deliberately avoid the flag, protected
+national symbols, seals, and certification cues.
 
 ## Responses
 
