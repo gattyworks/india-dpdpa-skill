@@ -123,7 +123,7 @@ The severity is not arbitrary; it tracks the Schedule's caps (each figure is a "
 | Residuary (any other provision/rule) | - | **₹50 cr** | High / Medium |
 | Data Principal duties | 15 | **₹10,000** | Low |
 
-Close the report with the **top 3 risks**, **what to verify with counsel/ops** (things not visible in code), and the one-line not-legal-advice disclaimer.
+Put the "Fix now" list and the **top 3 risks** near the top. Close with **what to verify with counsel/ops** (things not visible in code), and the one-line not-legal-advice disclaimer.
 
 ### Worked example (illustrative)
 

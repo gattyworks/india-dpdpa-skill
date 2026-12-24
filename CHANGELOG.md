@@ -25,11 +25,14 @@ All notable changes to this project are documented here. The format follows
 - New banner, mark, and Saakshi, drawn as a kolam line. The flag bands are gone.
 - One-year retention under Rule 8(3) is now explained in the checklist and templates. It applies to
   every Data Fiduciary and its processors, so an instant hard delete is not enough.
-- Default severities raised to match the penalty Schedule: D4 is Critical; G2, G3, and I4 are High.
+- Default severities raised to match the penalty Schedule: D1 and D4 are Critical; G2, G3, and I4 are High.
 - E2 covers a person with disability who has a lawful guardian (Rule 11). B7 covers a product that is
   itself a Consent Manager. D5 and the breach template name the CERT-In six-hour report.
 - The checklist lists the exemptions in Act 3(c), 17, and Rule 12.
-- The report contract defines how to count rows and how to pick the verdict. The worked example follows it.
+- The report contract defines how to count rows and how to pick the verdict. It never says "Materially
+  compliant" while a Critical or High row is undecided. The worked example follows it.
+- New "Fix now" list for weaknesses that can harm people today. Top risks moved above the table.
+- Status rules for partial controls, unreachable routes, and missing documents.
 - The evidence searches find camelCase and snake_case names, structured logs, dotfiles, and more
   pre-ticked forms. They hide secret values and always name a path.
 - `/dpdpa-audit` blocks the file-editing tools while it runs.

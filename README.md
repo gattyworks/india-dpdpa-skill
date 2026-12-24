@@ -87,7 +87,7 @@ Each gap is explained in plain language so a non-lawyer can act on it - what it 
 > - Fix: enforce TLS, move the key to a secrets vault, and encrypt data at rest.
 > - If unfixed: a breach here can draw a penalty of up to ₹250 crore (the Act's highest band), plus leaked customer data and reputational damage.
 
-The report also includes a risk summary, the top 3 risks, what to confirm with counsel or ops, and the disclaimer.
+The report also includes a "Fix now" list, a risk summary, the top 3 risks, what to confirm with counsel or ops, and the disclaimer.
 
 ## Install
 

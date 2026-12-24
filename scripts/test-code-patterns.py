@@ -30,6 +30,8 @@ CASES = {
          '"password": "longpassword99"', 'const token: string = "abcdefghijkl1234"',
          'jwtSecret: process.env.JWT_SECRET || "abc-def-ghi-2024"'],
         ["token = 1"]),
+    "Third-party data egress": (["openai.chat.completions.create(", "anthropic.messages.create(", "Sentry.init(", "axios.post("], []),
+    "Withdrawal path": (["withdrawConsent()", "unsubscribe"], []),
     "Logging that may leak": (
         ['console.error("failed", user.email)', "logger.info({ email }, 'x')", 'logger.error(f"bad {email}")',
          'logging.info("login %s", user.email)', 'log.info("user {}", email)', "console.log(userEmail)",
@@ -81,6 +83,11 @@ def main() -> int:
         sample.unlink()
         secret = "abcdefghijklmnop1234"
         (folder / ".env.example").write_text(f"API_KEY={secret}\n", encoding="utf-8")
+        (folder / "app.py").write_text('password = "hunter2hunter2"\n', encoding="utf-8")
+        everything = "".join(run(c, folder) for _, c in commands)
+        if "hunter2" in everything or secret in everything:
+            raise AssertionError("A search printed a secret value")
+        print("PASS no search prints a secret assignment")
         output = run(next(c for text, c in commands if text.startswith("Secrets in code")), folder)
         if ".env.example" not in output or secret in output:
             raise AssertionError("Secret search must find dotfiles and hide the value")

@@ -21,7 +21,7 @@ Follow the skill's four-pass method: (1) scope the system and build a quick pers
 inventory; (2) work through `references/audit-checklist.md` dimension by dimension; (3) gather
 real `file:line` evidence using `references/code-patterns.md`; (4) produce the report in
 `references/report-format.md`. Include the verdict, separate severity and status summaries,
-all 49 findings ordered by severity, gap details, top 3 risks, items to confirm with counsel, and the disclaimer. Cite
+all 49 findings ordered by severity, gap details, the "Fix now" list, top 3 risks, items to confirm with counsel, and the disclaimer. Cite
 DPDP sections/rules for every finding and name the artifact that closes each gap. Do not assert a
 gap you have not looked for, and do not turn missing repository evidence into a factual claim
 about off-repository operations.

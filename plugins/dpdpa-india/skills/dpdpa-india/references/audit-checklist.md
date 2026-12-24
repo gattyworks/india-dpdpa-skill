@@ -12,10 +12,21 @@ Check [rules-2025.md](rules-2025.md) before scoring. As of 2026-12-24, most chec
 
 A current **Gap** and a **Readiness gap** can sit in one report. Give each row its own status. Any current Gap makes the verdict "Gaps found".
 
+Only a DPDPA duty in force on the audit date can be a **Gap**. CERT-In, IT Act, and RBI points never change a status. Put them in "Confirm with counsel / ops".
+
+## Choosing a status
+
+- **The product is where the control would live** (privacy page, consent box, complaint screen, vendor list) and it is absent or partial: Readiness gap. A partial data inventory (J3) is also a Readiness gap.
+- **The control can live outside the code** (signed contract, internal policy, staff process) and nothing shows it: Needs review.
+- **A route must be usable.** For C6, F1 to F5, and B5, a person must be able to reach it from the product. A server route with no screen, link, or address is a Readiness gap.
+- **C5:** a published contact is Compliant. If replies do not name it, add a note.
+- **H1:** if the destinations are known and no restriction or order was found, Compliant, with a note to check again. If the destinations are unknown, Needs review.
+- **Two IDs, one fault** (for example C4 and I2, C2 and J4, C6 and F3): score both, explain it once, and write "Same fix as C4" in the other.
+
 ## Exemptions to check first
 
 - **Act 3(c):** personal or domestic use by an individual, and data made public by the Data Principal or under a legal duty, are outside the Act. Other scraped or public-looking data is not.
-- **Act 17:** includes a wide exemption for processing the data of people outside India under a contract with a foreign person (17(1)(d)). Security safeguards under 8(5) still apply.
+- **Act 17:** includes a wide exemption for processing the data of people outside India under a contract with a foreign person (17(1)(d)). Responsibility under 8(1) and safeguards under 8(5) still apply.
 - **Rule 12 and the Fourth Schedule:** clinics, schools, creches, and listed purposes can be exempt from E2 and E3, only within the stated conditions.
 
 Record the exemption and its evidence. Use **Needs review** when the facts are not in the code.
@@ -58,7 +69,7 @@ Record the exemption and its evidence. Use **Needs review** when the facts are n
 
 | # | Check | Compliant looks like | Sev |
 |---|-------|----------------------|-----|
-| D1 | Breach detection | Monitoring/alerting can detect a "personal data breach" as defined in 2(u) (8(5), Rule 6(1)(c)) | H |
+| D1 | Breach detection | Monitoring/alerting can detect a "personal data breach" as defined in 2(u) (8(5), Rule 6(1)(c)) | **C** |
 | D2 | Notify affected Data Principals | **Without delay**, in plain language: nature, likely consequences, mitigation, safety steps for the principal, and a contact person (8(6), Rule 7(1)) | C |
 | D3 | Notify the Data Protection Board | **Initial intimation without delay**, **detailed report within 72 hours** of becoming aware (8(6), Rule 7(2)) | C |
 | D4 | No risk threshold | **Every** breach is reportable - there is no "low risk -> no report" exception under DPDP (8(6), Rule 7) | C |
@@ -111,7 +122,7 @@ Applies only if notified/designated as an **SDF** (high volume or sensitivity). 
 | I3 | 3-year inactivity erasure (specified classes) | **E-commerce ≥2 cr users, online gaming ≥50 lakh, social media ≥2 cr**: erase if the principal hasn't engaged for **3 years** (purpose deemed served), with **48-hour pre-erasure notice** (Rule 8 / Third Schedule). Account access and listed virtual-token access are excluded | H |
 | I4 | One-year retention floor | Every Data Fiduciary, and its processors, keep the personal data, traffic data, and processing logs for **at least one year from the processing**, even if the account is deleted, then erase them (Rule 8(3), Seventh Schedule purposes; also Rule 6(1)(e)) | H |
 
-**How C4, F2, I2 and I4 fit together:** on deletion or withdrawal, stop the ordinary use at once and restrict access. Hold only what Rule 8(3) or another law needs. Erase when that period ends. An instant hard delete fails I4. A hidden row with no end date fails C4 and I2.
+**How C4, F2, I2 and I4 fit together:** on deletion or withdrawal, stop the ordinary use at once and restrict access. Hold only what Rule 8(3) or another law needs. Erase when that period ends. The year runs from the date of the processing, not from the request, so older data can go at once. Deleting data that was processed less than a year ago fails I4. A hidden row with no end date fails C4 and I2.
 
 ## J. Governance & documentation
 

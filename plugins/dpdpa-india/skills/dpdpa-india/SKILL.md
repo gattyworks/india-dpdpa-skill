@@ -25,7 +25,7 @@ evidence-backed audit and points each gap at the fix.
 
 Read [references/rules-2025.md](references/rules-2025.md) before scoring. As of 2026-12-24, most product-facing duties are notified but have not started. They are scheduled to start on 13 May 2027. Act 6(9), 27(1)(d), and Rule 4, on Consent Manager registration, have been in force since 13 November 2026. Board and listed administrative provisions are already in force.
 
-Use **Current compliance** mode for in-force duties. Use **Readiness** mode for notified duties whose phase has not started. Never call a readiness gap a current violation.
+Use **Readiness** mode unless the user asks for **Current compliance**. The statuses are the same in both; see the report format. Never call a readiness gap a current violation.
 
 ## When this applies
 
@@ -100,8 +100,8 @@ List all 49 IDs. Count severity on open rows only (Gap, Readiness gap, Needs rev
 makes the verdict `Gaps found`.
 
 Write for a non-lawyer. Each gap's detail must state, in plain language: **what it is**, the **fix**,
-and **what happens if unfixed** (the penalty exposure and the real-world risk). After the gap
-details, close with the top 3 risks, what to confirm with counsel/ops (things
+and **what happens if unfixed** (the penalty exposure and the real-world risk). Put "Fix now" and the top 3 risks near
+the top, before the table. Close with what to confirm with counsel/ops (things
 not visible in code), and the one-line disclaimer below.
 
 ## Reference map

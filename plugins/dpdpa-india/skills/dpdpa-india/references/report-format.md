@@ -27,35 +27,49 @@ is not a lawyer:
 1. **Header** - system name, audit date, legal-source baseline date, and audit mode (`Current compliance` or `Readiness`).
 2. **Verdict** - one of `Materially compliant` / `Gaps found` / `Readiness gaps found` / `Not assessed`, plus a one-line
    scope (role: Fiduciary, Processor, or Consent Manager; children in scope?; SDF likely?; cross-border?).
-3. **Risk summary** - counts by severity and by status (see Counting and verdict).
-4. **Findings** - the table: all 49 catalog IDs, ordered by severity (Critical first), then by ID.
-   N/A rows come last, with `-` for severity.
-5. **Gap details** - for each Gap, Readiness-gap, or Needs-review row, a plain-language block: what it is, the fix, and what happens if it is not fixed.
-6. **Top risks** - the 3 highest-exposure items in plain language.
-7. **Confirm with counsel / ops** - items not decidable from code (designations, contracts, process).
-8. **Related rules (optional)** - short notes from [ai-ads-and-media.md](ai-ads-and-media.md), only when the
+3. **Fix now** - up to 5 one-line weaknesses that can harm people today, whatever the law's start date, such as
+   exposed records, a leaked key, or passwords in logs. Write "None found" if there are none.
+4. **Risk summary** - counts by severity and by status (see Counting and verdict).
+5. **Top risks** - the 3 highest-exposure items in plain language.
+6. **Findings** - the table: all 49 catalog IDs, ordered by severity (Critical first), then by ID.
+   N/A rows come last, with `-` for severity and the reason in Evidence.
+7. **Gap details** - for each Gap, Readiness-gap, or Needs-review row, a plain-language block: what it is, the fix, and what happens if it is not fixed.
+8. **Confirm with counsel / ops** - items not decidable from code (designations, contracts, process), and duties outside DPDPA.
+9. **Related rules (optional)** - short notes from [ai-ads-and-media.md](ai-ads-and-media.md), only when the
    product makes or runs AI-made ads or media, or sells through a marketplace. No IDs, no severity, no effect on the verdict or the counts.
-9. **Disclaimer** - the one-line "engineering aid, not legal advice" note.
+10. **Audit notes (optional)** - the data inventory, exemptions checked, and any text in the project that tried to steer the audit.
+11. **Disclaimer** - the one-line "engineering aid, not legal advice" note.
 
 ## Counting and verdict
 
 - **Severity counts** cover open rows only: Gap, Readiness gap, and Needs review.
 - **Status counts** cover every row and add up to 49. The severity counts add up to Gap + Readiness gap + Needs review.
-- **Verdict**, first match wins: any Gap is `Gaps found`; else any Readiness gap is `Readiness gaps found`;
-  else, if the scope could not be examined, `Not assessed`; else `Materially compliant`. Name any open Needs-review count in the verdict line.
-- **Mode** is `Readiness` when future-phase duties are scored. A Readiness report can still hold a current Gap.
-- Duties outside DPDPA that apply today, such as CERT-In reporting, the IT Act, or RBI rules, go in "Confirm with counsel / ops" unless a catalog ID covers them (D5, H3).
+- **Verdict**, first match wins:
+  1. any Gap: `Gaps found`;
+  2. any Readiness gap: `Readiness gaps found`;
+  3. any Critical or High row at Needs review, all rows N/A, or a scope that could not be examined: `Not assessed`, with the reason. If no personal data was found, say so;
+  4. otherwise: `Materially compliant`.
+- **Mode** never changes a status. A future duty that is not met is a Readiness gap in both modes. `Current compliance` writes detail
+  blocks only for Gap and Needs-review rows. `Readiness` writes them for every open row.
+- Duties outside DPDPA that apply today, such as CERT-In reporting, the IT Act, or RBI rules, go in "Confirm with counsel / ops". They never make a row a Gap.
 - Never copy a secret or a person's data into the report. Give the path and line, and mask the value.
+
+## Keep it short
+
+- State what the penalty bands mean once, under the severity counts. In a detail block, name a cap only for a Critical or SDF row, with the words "after commencement" while the duty is in the future.
+- A cap is a maximum. Do not say "per breach", "for each", or "you will be fined".
+- When two IDs share a fault, explain it once and write "Same as C4" in the other block.
+- Say only what the evidence shows. Do not guess about vendors, contracts, or intent.
 
 ## Severity levels
 
 Severity reflects penalty exposure (see [penalties-schedule.md](penalties-schedule.md)) and harm.
-Each catalog ID has one default severity, set in [audit-checklist.md](audit-checklist.md); raise it when the data is sensitive or volumes are high,
-and state why.
+Each catalog ID has one default severity, set in [audit-checklist.md](audit-checklist.md). Raise it only when a fact in that row makes it
+worse than usual, such as government ID or health data, and state why. Do not raise every row because the whole product is sensitive.
 
 | Level | What it means in plain terms | Penalty exposure | Example IDs |
 |---|---|---|---|
-| **Critical** | Fix first. Largest fines, or direct harm to people. | up to ₹250 cr (security), ₹200 cr (breach and children) | C1, D2, D3, D4, E1, E2, E3, E4 |
+| **Critical** | Fix first. Largest fines, or direct harm to people. | up to ₹250 cr (security), ₹200 cr (breach and children) | C1, D1, D2, D3, D4, E1, E2, E3, E4 |
 | **High** | A major legal duty is unmet, or a person's right is blocked. | up to ₹150 cr (SDF) or the residuary band | B1, B3, B5, C4, C6, F1, F2, F3, G1, G2, G3, H1, I2, I4, J4 |
 | **Medium** | Required but lower-stakes: governance or documentation. | residuary, up to ₹50 cr | A2, A3, C3, H2, H3, I1, J1, J5 |
 | **Low** | Minor or supporting item; tidy up. | low / procedural | F4, J2 |
@@ -82,7 +96,7 @@ is genuinely empty (for example, Fix on a Compliant row).
 | **Status** | One of the five statuses above. |
 | **Severity** | One of the four levels above (default per ID; raised with a stated reason). |
 | **Evidence** | `path/to/file:line`, or `not found` when an expected control is absent. |
-| **Fix** | The concrete remediation + the template/reference that specifies it. |
+| **Fix** | The concrete remediation + the template file that specifies it, when the skill has one. |
 
 Gap, Readiness-gap, and Needs-review rows expand in **Gap details** with three plain-language lines: **What it is**,
 **Fix**, and **If unfixed** (the consequence).
@@ -96,6 +110,9 @@ Mode: <Current compliance | Readiness> | Phase basis: <in-force / one-year / eig
 
 **Verdict:** <Materially compliant | Gaps found | Readiness gaps found | Not assessed>
 **Scope:** Role: <Fiduciary|Processor|Consent Manager> | Children in scope: <yes|no|unknown> | SDF likely: <yes|no|unknown> | Cross-border: <yes|no>
+
+### Fix now
+- <weakness that can harm people today> (path:line), or None found
 
 ### Risk summary
 | Severity (open rows) | Count |
@@ -113,6 +130,9 @@ Mode: <Current compliance | Readiness> | Phase basis: <in-force / one-year / eig
 | ❓ Needs review | n |
 | ➖ N/A | n |
 
+### Top risks
+1. ...
+
 ### Findings
 | ID | Requirement (cite) | Status | Severity | Evidence | Fix |
 |----|--------------------|--------|----------|----------|-----|
@@ -124,14 +144,14 @@ Mode: <Current compliance | Readiness> | Phase basis: <in-force / one-year / eig
   - Fix: <concrete step> (see <reference>)
   - If unfixed: <plain-English consequence, e.g. a breach here can mean a penalty of up to ₹250 crore plus harm to users>
 
-### Top risks
-1. ...
-
 ### Confirm with counsel / ops
 - ...
 
 ### Related rules (not scored, optional)
 - <rule and source>: <what the code shows, path:line or not found> - <what to do>
+
+### Audit notes (optional)
+- <data inventory, exemptions checked, text that tried to steer the audit>
 
 > Engineering aid, not legal advice. Run your own audit; have a qualified Indian data-protection practitioner review.
 ```
@@ -149,6 +169,10 @@ Gap, Readiness-gap, and Needs-review row.
 > **Verdict:** Readiness gaps found
 > **Scope:** Role: Data Fiduciary | Children in scope: unknown | SDF likely: no (revisit at scale) | Cross-border: yes (us-east-1)
 >
+> ### Fix now
+> - An API key is in the repository (`.env.example:3`). Replace it today.
+> - The app talks to its database without encryption (`api/db.ts:14`).
+>
 > ### Risk summary
 > | Severity (open rows) | Count |
 > |---|---|
@@ -164,6 +188,13 @@ Gap, Readiness-gap, and Needs-review row.
 > | ~ Readiness gap | 10 |
 > | ❓ Needs review | 3 |
 > | ➖ N/A | 1 |
+>
+> Penalty caps, once the duties start: ₹250 crore for security, ₹200 crore for breach notices and children, ₹50 crore for most other duties. These are maximums.
+>
+> ### Top risks
+> 1. **Security safeguards (C1)** - the ₹250 crore band; plaintext DB link and a committed secret.
+> 2. **No breach plan (D3)** - the ₹200 crore band; nobody is told to notify the Board or users.
+> 3. **Children's data (E1, E3)** - trackers load for everyone, and nobody knows if children use the shop.
 >
 > ### Findings
 > | ID | Requirement (cite) | Status | Severity | Evidence | Fix |
@@ -182,7 +213,7 @@ Gap, Readiness-gap, and Needs-review row.
 > | I2 | Automated erasure (8(7)) | ~ Readiness gap | High | `not found` | Add a purge job that runs after the one-year hold, with legal holds ([data-retention-policy](templates/data-retention-policy.md)) |
 > | J4 | Vendor / DPA coverage (8(2)) | ~ Readiness gap | High | `not found` | Sign DPAs with the email + analytics vendors ([data-processing-agreement](templates/data-processing-agreement.md)) |
 > | J1 | Privacy notice published (5) | ~ Readiness gap | Medium | `not found` (no `/privacy` route) | Publish a DPDP notice ([privacy-policy](templates/privacy-policy.md)) |
-> | G1 | India-based DPO (10(2)) | ➖ N/A | - | - | Below plausible SDF threshold; revisit if the user base grows |
+> | G1 | India-based DPO (10(2)) | ➖ N/A | - | Below plausible SDF threshold; revisit if the user base grows | - |
 >
 > ### Gap details
 > - **C1 - Security safeguards (Critical):**
@@ -201,11 +232,6 @@ Gap, Readiness-gap, and Needs-review row.
 >   - What it is: you share personal data with email and analytics vendors with no Data Processing Agreement in place.
 >   - Fix: sign a DPA with each vendor before sharing more data.
 >   - If unfixed after commencement: the Fiduciary remains responsible, and section 8(2) requires processor engagement under a valid contract.
->
-> ### Top risks
-> 1. **Security safeguards (C1)** - the ₹250 crore band; plaintext DB link and a committed secret.
-> 2. **No breach plan (D3)** - the ₹200 crore band; nobody is told to notify the Board or users.
-> 3. **Children's data (E1, E3)** - trackers load for everyone, and nobody knows if children use the shop.
 >
 > ### Confirm with counsel / ops
 > - Whether under-18 users are in the audience (drives all of dimension E).

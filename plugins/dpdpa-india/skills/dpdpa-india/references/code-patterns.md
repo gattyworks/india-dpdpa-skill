@@ -43,12 +43,12 @@ Pre-ticked consent is a **B3 High** lead.
 # Encryption in transit / at rest
 rg -i -n "http://|\b(tls|ssl|hsts|aes|kms)\b|ssl_?mode|encrypt|bcrypt|argon2|scrypt|pbkdf2" .
 # Plaintext-password / weak-hash smells
-rg -i -n "md5|sha1\b|password\s*=\s*[\"']|plain_?text|base64.*pass" .
+rg -i -n "md5|sha1\b|plain_?text|base64.*pass" .
 # Secrets in code and dotfiles (also a breach risk). Prints the name only, never the value
-rg --hidden --no-ignore -i -n -o -r '$1 = [hidden]' "([\w-]*(api[_-]?key|secret|token|passw(or)?d|access[_-]?key)\w*)[\"']?(\s*:\s*\w+)?\s*[:=]\s*[\"']?[A-Za-z0-9/+_.-]{12,}" -g '!**/{.git,node_modules}/**' .
+rg --hidden --no-ignore -i -n -o -r '$1 = [hidden]' "([\w-]*(api[_-]?key|secret|token|passw(or)?d|access[_-]?key)\w*)[\"']?(\s*:\s*\w+)?\s*[:=]\s*([\"'][^\"'\s]{6,}|[A-Za-z0-9/+_.-]{12,})" -g '!**/{.git,node_modules}/**' .
 rg --hidden --no-ignore -i -l "://[^/\s:@\"'\$]+:[^@\s\"'\$]+@" -g '!**/{.git,node_modules}/**' .
 # Access control / authz
-rg -i -n "authorize|rbac|permission|role|isAdmin|@PreAuthorize|require_?auth|middleware.*auth|publicly_accessible|cors\(" .
+rg -i -n "authorize|rbac|permission|role|isAdmin|@PreAuthorize|require_?auth|middleware.*auth|publicly_accessible|public-read|cors\(|localStorage" .
 # Audit logging present
 rg -i -n "audit_?log|access_?log|logger\.(info|audit)|winston|pino|log4j" .
 ```
@@ -110,10 +110,17 @@ inactivity rule if the app is e-commerce / gaming / social media at scale (**I3*
 # Cloud regions / external data sinks
 rg -i -n "us-east|us-west|eu-west|region\s*[:=]|s3\.amazonaws|cdn|cloudfront|firebase|mongodb\+srv|datacenter" .
 # Third-party data egress
-rg -i -n "fetch\(|axios|httpclient|webhook|export.*to|send.*to.*(api|partner|vendor)|PutObject" .
+rg -i -n "fetch\(|axios|httpclient|webhook|export.*to|send.*to.*(api|partner|vendor)|PutObject|openai|anthropic|gemini|bedrock|completions?\.create|messages\.create|sentry|twilio" .
 ```
 Map every external sink to a country and identify foreign-State access paths. Check current Act 16
 notifications and Rule 15 orders before scoring **H1**.
+
+## 9a. AI-made reviews and media (related rules, not scored)
+
+```bash
+rg -i -n "testimonial|\breviews?\b|avatar|deepfake|synthetic|text_?to_?(speech|video)|voice_?clon" -g '!**/node_modules/**' .
+```
+Read [ai-ads-and-media.md](ai-ads-and-media.md) if these create ads, reviews, faces, or voices.
 
 ## 10. Governance artifacts (dimension J)
 
@@ -135,6 +142,9 @@ the codebase. Use `Needs review` until their absence is confirmed.
 - **Rails:** `schema.rb`, `has_secure_password`, `paranoia`/soft-delete gems, `config/initializers`.
 - **Spring:** `@Entity`, `application.yml` TLS, `@PreAuthorize`.
 - **Mobile:** check tracking SDKs (AppsFlyer, Firebase, Facebook), age gates, and OS permission prompts.
+
+The searches are a start. In a large repository, also read the sign-up, account, delete, admin, export, and
+scheduled-job code in full, and list in "Audit notes" the parts you did not read.
 
 Always pair a code finding with the checklist item it satisfies/violates in
 [audit-checklist.md](audit-checklist.md), and the section cite from [act-2023.md](act-2023.md).
