@@ -58,8 +58,8 @@ dispatcher. It tells Codex to read the canonical playbook completely. It does no
 The Claude plugin loads the same canonical file from its `skills/` directory. Its two commands are
 thin entry points:
 
-- `/dpdpa-audit` selects a target and runs the four passes.
-- `/dpdpa-update-check` runs the source checker.
+- `/dpdpa-india:dpdpa-audit` selects a target and runs the four passes.
+- `/dpdpa-india:dpdpa-update-check` runs the source checker.
 
 Hermes installs the canonical folder directly. Its `/dpdpa-india` command loads the same
 `SKILL.md`, references, and scripts. No Hermes-specific legal copy exists.

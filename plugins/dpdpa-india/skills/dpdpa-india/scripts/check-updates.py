@@ -16,6 +16,7 @@ No third-party dependencies (stdlib only).
 from __future__ import annotations
 import argparse, hashlib, json, sys, datetime
 from pathlib import Path
+from http.client import HTTPException
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 import ssl
@@ -42,8 +43,12 @@ def main() -> int:
     ap.add_argument("--json", action="store_true", help="emit JSON instead of a table")
     args = ap.parse_args()
 
-    data = json.loads(LOCK.read_text(encoding="utf-8"))
-    sources = data["sources"]
+    try:
+        data = json.loads(LOCK.read_text(encoding="utf-8"))
+        sources = data["sources"]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f"Cannot read {LOCK.name}: {e}. Currentness is unknown.", file=sys.stderr)
+        return 2
     results = []
 
     for s in sources:
@@ -54,6 +59,8 @@ def main() -> int:
                 row["check"] = "reachable"
                 row["status"] = "OK"
             else:
+                if row["type"] == "pdf" and not body.startswith(b"%PDF"):
+                    raise OSError("expected a PDF, got something else (an error page?)")
                 live = hashlib.sha256(body).hexdigest()
                 row["check"] = "sha256"
                 row["old"], row["new"] = s.get("sha256"), live
@@ -65,7 +72,7 @@ def main() -> int:
                     row["status"] = "CHANGED"
                 if args.update:
                     s["sha256"] = live
-        except (URLError, HTTPError, ssl.SSLError, TimeoutError, OSError) as e:
+        except (URLError, HTTPError, HTTPException, ssl.SSLError, TimeoutError, OSError) as e:
             row["status"], row["error"] = "ERROR", str(e)
         results.append(row)
 
@@ -74,7 +81,7 @@ def main() -> int:
 
     if args.update and not errored:
         data["verified"] = datetime.date.today().isoformat()
-        LOCK.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        LOCK.write_bytes((json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
 
     if args.json:
         print(json.dumps({"verified": data["verified"], "results": results,

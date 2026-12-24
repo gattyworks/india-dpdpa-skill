@@ -1,6 +1,6 @@
 {
   "_comment": "Pinned upstream sources for the dpdpa-india skill. Stable files use SHA-256. Four secondary HTML pages sit behind a nondeterministic JavaScript challenge, so automation checks only reachability and maintainers manually review the rendered pages. The checker cannot discover a new notification at a new URL, so maintainers must also review the official MeitY DPDP Rules page. Re-pin only after the dependent references have been reviewed.",
-  "verified": "2026-08-15",
+  "verified": "2026-12-24",
   "sources": [
     {
       "id": "act-2023-pdf",
@@ -57,6 +57,38 @@
       "type": "pdf",
       "sha256": "b8be7aa23c5186890bcb04eb90dc1109ca640e1beaae60eceda15af60194879a",
       "feeds": "rules-2025.md, legal-context.md"
+    },
+    {
+      "id": "removal-of-difficulties-2026-pdf",
+      "label": "DPDP (Removal of Difficulties) Order, 2026, S.O. 5458(E) - MeitY (authoritative)",
+      "url": "https://www.meity.gov.in/static/uploads/2026/10/daf495a7b5798a3dfa72a944b51fc176.pdf",
+      "type": "pdf",
+      "sha256": "943820975e9f35b2395c5bbb363e0db33cbc501311529abedc811a180793de86",
+      "feeds": "act-2023.md, rules-2025.md, fiduciary-obligations.md"
+    },
+    {
+      "id": "it-rules-2026-faq-pdf",
+      "label": "IT Rules 2026 amendment on synthetic media, FAQ - MeitY",
+      "url": "https://www.meity.gov.in/static/uploads/2025/10/065b6deb585441b5ccdf8be42502a49c.pdf",
+      "type": "pdf",
+      "sha256": "c514d84a2d3e3720634babce97c6ede32c020de35d4e38ffcefedd305a736dcc",
+      "feeds": "ai-ads-and-media.md"
+    },
+    {
+      "id": "asci-synthetic-content-2026-pdf",
+      "label": "ASCI guidelines on synthetically generated content in advertising (self-regulatory)",
+      "url": "https://www.ascionline.in/wp-content/uploads/2026/09/Guidelines-for-Responsible-Labelling-of-Synthetically-Generated-Content-in-Advertising.pdf",
+      "type": "pdf",
+      "sha256": "8e078044053d6862d57ea89d7e31bd566abe6b775282fcd0b0087c3e549c47f1",
+      "feeds": "ai-ads-and-media.md"
+    },
+    {
+      "id": "ecommerce-amendment-2026-pdf",
+      "label": "Consumer Protection (E-Commerce) (Amendment) Rules, 2026 - Department of Consumer Affairs (authoritative)",
+      "url": "https://consumeraffairs.gov.in/public/upload/admin/cmsfiles/whatsnews/E_Commerce_Amendment_Rules_2026_2026-09-11_18-12-39.pdf",
+      "type": "pdf",
+      "sha256": "78b0b8de1b6c0e9c8b9c639e4b2bc17ec65abcb807b34690529129e2a3014ab3",
+      "feeds": "ai-ads-and-media.md"
     },
     {
       "id": "lw-gdpr-comparison-pdf",

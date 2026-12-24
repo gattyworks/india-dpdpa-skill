@@ -1,10 +1,10 @@
-<img alt="India DPDPA Skill banner" src="design/banner.svg" width="100%">
+<img alt="DPDPA Skill: check your code against India's privacy law" src="design/banner.svg" width="100%">
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-00ADB5?style=for-the-badge" alt="MIT License"></a>
-  <img src="https://img.shields.io/badge/India-DPDP_Act_2023_%2B_Rules_2025-FF9933?style=for-the-badge" alt="India DPDP">
-  <img src="https://img.shields.io/badge/Source-Open-138808?style=for-the-badge" alt="Open-source repository">
-  <img src="https://img.shields.io/badge/Source_baseline-2026--08--15-0A0A0A?style=for-the-badge" alt="Source baseline checked 2026-08-15">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-9E2B1C?style=for-the-badge" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/India-DPDP_Act_2023_%2B_Rules_2025-FFC531?style=for-the-badge" alt="India DPDP">
+  <img src="https://img.shields.io/badge/Source-Open-2B0F14?style=for-the-badge" alt="Open-source repository">
+  <img src="https://img.shields.io/badge/Source_baseline-2026--12--24-0A0A0A?style=for-the-badge" alt="Source baseline checked 2026-12-24">
 </p>
 
 <p align="center"><i>A <a href="https://github.com/gattyworks">GattyWorks</a> project.</i></p>
@@ -20,8 +20,8 @@ patterns, a fixed report contract, a GDPR comparison, and 13 policy-artifact spe
 This project uses DPDPA; the legal references use the official short forms "DPDP Act" and "DPDP Rules".
 Primary source: [DPDP Act 2023, MeitY gazette](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf).
 
-> **Current phase:** Most product-facing duties are notified but are not yet in force as of
-> 2026-08-15. The audit now separates current gaps from readiness gaps. See
+> **Current phase:** Most product-facing duties are notified and are scheduled to start on
+> 13 May 2027. Consent Manager registration has been open since 13 November 2026. Checked on 2026-12-24. The audit separates current gaps from readiness gaps. See
 > [`rules-2025.md`](plugins/dpdpa-india/skills/dpdpa-india/references/rules-2025.md).
 
 ## What it checks
@@ -39,7 +39,7 @@ Each finding comes back with a **status**, **severity mapped to penalty exposure
 
 ```mermaid
 flowchart LR
-  A["Your app or codebase"] -->|"/dpdpa-audit"| S["1. Scope<br/>data, role, children, SDF, cross-border"]
+  A["Your app or codebase"] -->|"/dpdpa-india:dpdpa-audit"| S["1. Scope<br/>data, role, children, SDF, cross-border"]
   S --> C["2. Checklist<br/>dimensions A-J vs DPDP sections"]
   C --> E["3. Evidence<br/>grep code, cite file:line"]
   E --> R["4. Report<br/>fixed fields, severity, IDs A1-J5"]
@@ -56,7 +56,7 @@ flowchart LR
 ## Example audit report
 
 Every audit returns the **same structure, fields, severity levels, and issue IDs**, so results are
-consistent and comparable from one run to the next. The full output contract and a complete worked
+consistent and comparable from one run to the next. The full output contract and a shortened worked
 example live in [`report-format.md`](plugins/dpdpa-india/skills/dpdpa-india/references/report-format.md).
 
 - **Severity:** `Critical` (fix first; biggest fines or harm to people), `High`, `Medium`, `Low`.
@@ -68,7 +68,7 @@ A trimmed sample:
 
 ```
 DPDPA Audit - Acme Shop (Next.js + Postgres)     Verdict: Readiness gaps found
-Audit date: 2026-08-15 | Mode: Readiness
+Audit date: 2026-12-24 | Mode: Readiness
 Scope: Fiduciary | Children: unknown | SDF: no | Cross-border: yes
 
 | ID | Requirement (cite)                  | Status       | Severity | Evidence          | Fix |
@@ -87,7 +87,7 @@ Each gap is explained in plain language so a non-lawyer can act on it - what it 
 > - Fix: enforce TLS, move the key to a secrets vault, and encrypt data at rest.
 > - If unfixed: a breach here can draw a penalty of up to ₹250 crore (the Act's highest band), plus leaked customer data and reputational damage.
 
-The report also includes a risk summary, the top 3 risks, what to confirm with counsel or ops, and the disclaimer.
+The report also includes a "Fix now" list, a risk summary, the top 3 risks, what to confirm with counsel or ops, and the disclaimer.
 
 ## Install
 
@@ -103,15 +103,15 @@ Add the public Claude Code marketplace, then install the plugin:
 Then run a scan:
 
 ```bash
-/dpdpa-audit .            # audit the current repo
-/dpdpa-audit ./api        # audit a subtree
+/dpdpa-india:dpdpa-audit .            # audit the current repo
+/dpdpa-india:dpdpa-audit ./api        # audit a subtree
 ```
 
 Or say *"audit this app for DPDP or Indian data-protection compliance."*
 
 ### Codex and ChatGPT
 
-Ask `$skill-installer` to install the skill from this public folder:
+In Codex, ask `$skill-installer` to install the skill from this public folder:
 
 ```text
 https://github.com/gattyworks/india-dpdpa-skill/tree/main/plugins/dpdpa-india/skills/dpdpa-india
@@ -137,7 +137,7 @@ Start a new Hermes session. Use `/dpdpa-india` or ask for an Indian data-protect
 Once installed, point the agent at your code with prompts like:
 
 - *"Use the dpdpa-india skill to audit this repo for DPDP compliance and list the top risks."*
-- *"Run /dpdpa-audit on ./api and return findings as a table with section, status, and severity."*
+- *"Run /dpdpa-india:dpdpa-audit on ./api and return findings as a table with section, status, and severity."*
 - *"Check our signup and analytics flow against India's DPDP Act. Are we handling children's data correctly?"*
 - *"Are we a Significant Data Fiduciary, and what would that require of us?"*
 - *"Which privacy policies and templates do we need for Indian users, and which are missing here?"*
@@ -156,7 +156,7 @@ source and flags drift:
 
 ```bash
 python plugins/dpdpa-india/skills/dpdpa-india/scripts/check-updates.py
-/dpdpa-update-check                                       # the same, from Claude Code
+/dpdpa-india:dpdpa-update-check                                       # the same, from Claude Code
 ```
 
 It checks the [pinned sources](plugins/dpdpa-india/skills/dpdpa-india/scripts/sources.lock.json), including the Act,
@@ -175,7 +175,7 @@ official MeitY DPDP Rules page still needs a manual monthly check.
 ├── design/                                 # source banner and mascot artwork
 └── plugins/dpdpa-india/
     ├── .claude-plugin/plugin.json
-    ├── commands/                           # /dpdpa-audit, /dpdpa-update-check
+    ├── commands/                           # /dpdpa-india:dpdpa-audit, /dpdpa-india:dpdpa-update-check
     └── skills/dpdpa-india/
         ├── SKILL.md                        # the audit playbook (start here)
         ├── agents/openai.yaml              # Codex and ChatGPT metadata

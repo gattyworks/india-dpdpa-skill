@@ -1,4 +1,4 @@
-_Primary sources: DPDP Act 2023 and final DPDP Rules 2025 pinned in `scripts/sources.lock.json`. Last reviewed: 2026-08-15._
+_Primary sources: DPDP Act 2023 and final DPDP Rules 2025 pinned in `scripts/sources.lock.json`. Last reviewed: 2026-12-24._
 
 # Consent & Notice (4-7) + Consent Manager
 
@@ -61,7 +61,7 @@ A Data Fiduciary may process personal data **without fresh consent** for:
 - [ ] Lists the **specific personal data** collected and the **specific purpose**.
 - [ ] Explains **how to withdraw consent** (6(4)) and **how to raise a grievance** (13).
 - [ ] Explains **how to complain to the Data Protection Board**.
-- [ ] The consent request is accessible in **English or an Eighth-Schedule language**; the notice uses clear, plain language.
+- [ ] The consent request is accessible in **English or an Eighth-Schedule language**; so is the notice (5(3)), in clear, plain language.
 - [ ] Legacy/pre-Act consents: retro-notice issued as soon as practicable (5(2)).
 
 **Consent (6)**

@@ -17,7 +17,7 @@ The main product duties cover notice and consent (5 to 6), Fiduciary obligations
 
 The rights are access, correction and erasure, grievance redressal, and nomination. DPDPA does not create a general data-portability right.
 
-The Board was established in November 2025. Most product-facing Act duties and Rules are in the eighteen-month phase and are not yet in force as of 2026-08-15. See the exact phase table in [`rules-2025.md`](../plugins/dpdpa-india/skills/dpdpa-india/references/rules-2025.md).
+The Board was established in November 2025. Most product-facing Act duties and Rules are scheduled to start on 13 May 2027, as checked on 2026-12-24. See the exact phase table in [`rules-2025.md`](../plugins/dpdpa-india/skills/dpdpa-india/references/rules-2025.md).
 
 The Schedule sets maximum penalties by breach category. The highest listed cap is ₹250 crore for failure to take reasonable security safeguards. The Schedule also includes a ₹10,000 cap for a Data Principal's breach of 15.
 

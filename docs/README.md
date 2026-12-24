@@ -12,7 +12,7 @@ These pages are the developer documentation. For installing and invoking the ski
 Read in this order:
 
 1. [Architecture](architecture.md) - what the repo is and how the plugin, skill, commands, and scripts fit together.
-2. [Usage](usage.md) - access it, run `/dpdpa-audit`, trigger it from natural language, or use the Codex entry point.
+2. [Usage](usage.md) - access it, run `/dpdpa-india:dpdpa-audit`, trigger it from natural language, or use the Codex entry point.
 3. [Audit method](audit-method.md) - how the audit actually works: the four passes from scope to report.
 
 ## All pages
